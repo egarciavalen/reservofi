@@ -43,11 +43,19 @@ public class ReservaController {
 		return restReservaService.findAll();
 	}
 
-	@PreAuthorize("hasAuthority('Empleado')")
-	@GetMapping("/reserva/usuario/{id}")
+	@PreAuthorize("hasAuthority('Administrador')")
+	@GetMapping("/reserva/vigente")
 	@ResponseStatus(HttpStatus.OK)
-	List<RestReservaConsultaDTO> findByUsuarioId(@PathVariable Long id) {
-		return restReservaService.findByUsuarioId(id);
+	List<RestReservaConsultaDTO> findAllReservaVigente() {
+		return restReservaService.findAllReservaVigente();
+	}
+
+
+	@PreAuthorize("hasAuthority('Empleado')")
+	@GetMapping("/reserva/vigente/usuario/{id}")
+	@ResponseStatus(HttpStatus.OK)
+	List<RestReservaConsultaDTO> findReservaVigenteByUsuarioId(@PathVariable Long id) {
+		return restReservaService.findReservaVigenteByUsuarioId(id);
 	}
 
 	@PreAuthorize("hasAuthority('Empleado')")

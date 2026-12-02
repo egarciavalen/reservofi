@@ -242,8 +242,9 @@ public class ReservaControllerTest {
 		verify(gestionReservaService).findAll();
 	}
 
+
 	@Test
-	void findByUsuarioIdTest() throws Exception {
+	void findAllReservaVigenteTest() throws Exception {
 		// Parámetro de entrada
 		Long idUsuario = 1L;
 
@@ -302,12 +303,12 @@ public class ReservaControllerTest {
 		restReturnDTOList.add(restReturnDTO2);
 
 		// Mock del servicio de gestión
-		when(gestionReservaService.findByUsuarioId(idUsuario)).thenReturn(mockReturnDTOList);
+		when(gestionReservaService.findAllReservaVigente()).thenReturn(mockReturnDTOList);
 
-		mockMvc.perform(get("/api/reserva/usuario/{id}", idUsuario)).
+		mockMvc.perform(get("/api/reserva/vigente")).
 				andExpect(status().isOk()).andExpect(content().json(objectMapper.writeValueAsString(restReturnDTOList), JsonCompareMode.STRICT));
 
 		// Se verifica que se hayan llamado al servicio de gestión 1 vez
-		verify(gestionReservaService).findByUsuarioId(idUsuario);
+		verify(gestionReservaService).findAllReservaVigente();
 	}
 }

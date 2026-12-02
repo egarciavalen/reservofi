@@ -13,6 +13,10 @@ public interface GestionReservaService extends GestionEntidadService<ReservaDTO>
 
 	List<ReservaDTO> findByUsuarioId(Long idUsuario);
 
+	List<ReservaDTO> findReservaVigenteByUsuarioId(Long idUsuario);
+
+	List<ReservaDTO> findAllReservaVigente();
+
 	void deleteByPuestoId(Long idPuesto);
 
 	// Se hace public para facilitar las pruebas unitarias y probar únicamente la validación

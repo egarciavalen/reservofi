@@ -187,8 +187,8 @@ public class BaseReservaServiceTest extends AbstractTest {
 	void findByIdTest() {
 		Reserva reserva = baseReservaService.findById(1L);
 		assertNotNull(reserva);
-		assertEquals(LocalDateTime.of(2026, 10, 6, 0, 0), reserva.getFechaInicio());
-		assertEquals(LocalDateTime.of(2026, 10, 7, 0, 0), reserva.getFechaFin());
+		assertEquals(LocalDateTime.of(2025, 10, 6, 0, 0), reserva.getFechaInicio());
+		assertEquals(LocalDateTime.of(2025, 10, 7, 0, 0), reserva.getFechaFin());
 		assertEquals("admin", reserva.getCreacionUsuario());
 		assertNotNull(reserva.getCreacionFecha());
 		assertEquals("admin", reserva.getActualizacionUsuario());
@@ -203,12 +203,12 @@ public class BaseReservaServiceTest extends AbstractTest {
 	void findAllTest() {
 		List<Reserva> reservas = baseReservaService.findAll();
 		assertNotNull(reservas);
-		assertEquals(3, reservas.size());
+		assertEquals(4, reservas.size());
 
 		Reserva reserva1 = reservas.getFirst();
 		assertNotNull(reserva1);
-		assertEquals(LocalDateTime.of(2026, 10, 6, 0, 0), reserva1.getFechaInicio());
-		assertEquals(LocalDateTime.of(2026, 10, 7, 0, 0), reserva1.getFechaFin());
+		assertEquals(LocalDateTime.of(2025, 10, 6, 0, 0), reserva1.getFechaInicio());
+		assertEquals(LocalDateTime.of(2025, 10, 7, 0, 0), reserva1.getFechaFin());
 		assertEquals("admin", reserva1.getCreacionUsuario());
 		assertNotNull(reserva1.getCreacionFecha());
 		assertEquals("admin", reserva1.getActualizacionUsuario());
@@ -220,37 +220,49 @@ public class BaseReservaServiceTest extends AbstractTest {
 
 		Reserva reserva2 = reservas.get(1);
 		assertNotNull(reserva2);
-		assertEquals(LocalDateTime.of(2026, 10, 8, 0, 0), reserva2.getFechaInicio());
-		assertEquals(LocalDateTime.of(2026, 10, 9, 0, 0), reserva2.getFechaFin());
+		assertEquals(LocalDateTime.of(2150, 10, 6, 0, 0), reserva2.getFechaInicio());
+		assertEquals(LocalDateTime.of(2150, 10, 7, 0, 0), reserva2.getFechaFin());
 		assertEquals("admin", reserva2.getCreacionUsuario());
 		assertNotNull(reserva2.getCreacionFecha());
-		assertEquals("admin_update", reserva2.getActualizacionUsuario());
+		assertEquals("admin", reserva2.getActualizacionUsuario());
 		assertNotNull(reserva2.getActualizacionFecha());
 		assertNotNull(reserva2.getPuesto());
-		assertEquals(2L, reserva2.getPuesto().getId());
+		assertEquals(1L, reserva2.getPuesto().getId());
 		assertNotNull(reserva2.getUsuario());
-		assertEquals(2L, reserva2.getUsuario().getId());
+		assertEquals(1L, reserva2.getUsuario().getId());
 
 		Reserva reserva3 = reservas.get(2);
 		assertNotNull(reserva3);
-		assertEquals(LocalDateTime.of(2026, 10, 10, 0, 0), reserva3.getFechaInicio());
-		assertEquals(LocalDateTime.of(2026, 10, 11, 0, 0), reserva3.getFechaFin());
+		assertEquals(LocalDateTime.of(2150, 10, 8, 0, 0), reserva3.getFechaInicio());
+		assertEquals(LocalDateTime.of(2150, 10, 9, 0, 0), reserva3.getFechaFin());
 		assertEquals("admin", reserva3.getCreacionUsuario());
 		assertNotNull(reserva3.getCreacionFecha());
-		assertEquals("admin" +
-				"", reserva3.getActualizacionUsuario());
+		assertEquals("admin_update", reserva3.getActualizacionUsuario());
 		assertNotNull(reserva3.getActualizacionFecha());
 		assertNotNull(reserva3.getPuesto());
 		assertEquals(2L, reserva3.getPuesto().getId());
-		assertNotNull(reserva2.getUsuario());
-		assertEquals(1L, reserva3.getUsuario().getId());
+		assertNotNull(reserva3.getUsuario());
+		assertEquals(2L, reserva3.getUsuario().getId());
+
+		Reserva reserva4 = reservas.get(3);
+		assertNotNull(reserva4);
+		assertEquals(LocalDateTime.of(2150, 10, 10, 0, 0), reserva4.getFechaInicio());
+		assertEquals(LocalDateTime.of(2150, 10, 11, 0, 0), reserva4.getFechaFin());
+		assertEquals("admin", reserva4.getCreacionUsuario());
+		assertNotNull(reserva4.getCreacionFecha());
+		assertEquals("admin", reserva4.getActualizacionUsuario());
+		assertNotNull(reserva4.getActualizacionFecha());
+		assertNotNull(reserva4.getPuesto());
+		assertEquals(2L, reserva4.getPuesto().getId());
+		assertNotNull(reserva4.getUsuario());
+		assertEquals(1L, reserva4.getUsuario().getId());
 	}
 
 	@Test
 	void findAllByIdTest() {
 		List<Long> idsList = new ArrayList<>();
-		idsList.add(1L);
 		idsList.add(2L);
+		idsList.add(3L);
 
 		List<Reserva> reservas = baseReservaService.findAllById(idsList);
 		assertNotNull(reservas);
@@ -258,8 +270,8 @@ public class BaseReservaServiceTest extends AbstractTest {
 
 		Reserva reserva1 = reservas.getFirst();
 		assertNotNull(reserva1);
-		assertEquals(LocalDateTime.of(2026, 10, 6, 0, 0), reserva1.getFechaInicio());
-		assertEquals(LocalDateTime.of(2026, 10, 7, 0, 0), reserva1.getFechaFin());
+		assertEquals(LocalDateTime.of(2150, 10, 6, 0, 0), reserva1.getFechaInicio());
+		assertEquals(LocalDateTime.of(2150, 10, 7, 0, 0), reserva1.getFechaFin());
 		assertEquals("admin", reserva1.getCreacionUsuario());
 		assertNotNull(reserva1.getCreacionFecha());
 		assertEquals("admin", reserva1.getActualizacionUsuario());
@@ -271,8 +283,8 @@ public class BaseReservaServiceTest extends AbstractTest {
 
 		Reserva reserva2 = reservas.get(1);
 		assertNotNull(reserva2);
-		assertEquals(LocalDateTime.of(2026, 10, 8, 0, 0), reserva2.getFechaInicio());
-		assertEquals(LocalDateTime.of(2026, 10, 9, 0, 0), reserva2.getFechaFin());
+		assertEquals(LocalDateTime.of(2150, 10, 8, 0, 0), reserva2.getFechaInicio());
+		assertEquals(LocalDateTime.of(2150, 10, 9, 0, 0), reserva2.getFechaFin());
 		assertEquals("admin", reserva2.getCreacionUsuario());
 		assertNotNull(reserva2.getCreacionFecha());
 		assertEquals("admin_update", reserva2.getActualizacionUsuario());
@@ -296,12 +308,12 @@ public class BaseReservaServiceTest extends AbstractTest {
 	void findByCreacionUsuarioTest() {
 		List<Reserva> reservas = baseReservaService.findByCreacionUsuario("admin");
 		assertNotNull(reservas);
-		assertEquals(3, reservas.size());
+		assertEquals(4, reservas.size());
 
 		Reserva reserva1 = reservas.getFirst();
 		assertNotNull(reserva1);
-		assertEquals(LocalDateTime.of(2026, 10, 6, 0, 0), reserva1.getFechaInicio());
-		assertEquals(LocalDateTime.of(2026, 10, 7, 0, 0), reserva1.getFechaFin());
+		assertEquals(LocalDateTime.of(2025, 10, 6, 0, 0), reserva1.getFechaInicio());
+		assertEquals(LocalDateTime.of(2025, 10, 7, 0, 0), reserva1.getFechaFin());
 		assertEquals("admin", reserva1.getCreacionUsuario());
 		assertNotNull(reserva1.getCreacionFecha());
 		assertEquals("admin", reserva1.getActualizacionUsuario());
@@ -313,29 +325,42 @@ public class BaseReservaServiceTest extends AbstractTest {
 
 		Reserva reserva2 = reservas.get(1);
 		assertNotNull(reserva2);
-		assertEquals(LocalDateTime.of(2026, 10, 8, 0, 0), reserva2.getFechaInicio());
-		assertEquals(LocalDateTime.of(2026, 10, 9, 0, 0), reserva2.getFechaFin());
+		assertEquals(LocalDateTime.of(2150, 10, 6, 0, 0), reserva2.getFechaInicio());
+		assertEquals(LocalDateTime.of(2150, 10, 7, 0, 0), reserva2.getFechaFin());
 		assertEquals("admin", reserva2.getCreacionUsuario());
 		assertNotNull(reserva2.getCreacionFecha());
-		assertEquals("admin_update", reserva2.getActualizacionUsuario());
+		assertEquals("admin", reserva2.getActualizacionUsuario());
 		assertNotNull(reserva2.getActualizacionFecha());
 		assertNotNull(reserva2.getPuesto());
-		assertEquals(2L, reserva2.getPuesto().getId());
+		assertEquals(1L, reserva2.getPuesto().getId());
 		assertNotNull(reserva2.getUsuario());
-		assertEquals(2L, reserva2.getUsuario().getId());
+		assertEquals(1L, reserva2.getUsuario().getId());
 
 		Reserva reserva3 = reservas.get(2);
 		assertNotNull(reserva3);
-		assertEquals(LocalDateTime.of(2026, 10, 10, 0, 0), reserva3.getFechaInicio());
-		assertEquals(LocalDateTime.of(2026, 10, 11, 0, 0), reserva3.getFechaFin());
+		assertEquals(LocalDateTime.of(2150, 10, 8, 0, 0), reserva3.getFechaInicio());
+		assertEquals(LocalDateTime.of(2150, 10, 9, 0, 0), reserva3.getFechaFin());
 		assertEquals("admin", reserva3.getCreacionUsuario());
 		assertNotNull(reserva3.getCreacionFecha());
-		assertEquals("admin", reserva3.getActualizacionUsuario());
+		assertEquals("admin_update", reserva3.getActualizacionUsuario());
 		assertNotNull(reserva3.getActualizacionFecha());
 		assertNotNull(reserva3.getPuesto());
 		assertEquals(2L, reserva3.getPuesto().getId());
+		assertNotNull(reserva3.getUsuario());
+		assertEquals(2L, reserva3.getUsuario().getId());
+
+		Reserva reserva4 = reservas.get(3);
+		assertNotNull(reserva4);
+		assertEquals(LocalDateTime.of(2150, 10, 10, 0, 0), reserva4.getFechaInicio());
+		assertEquals(LocalDateTime.of(2150, 10, 11, 0, 0), reserva4.getFechaFin());
+		assertEquals("admin", reserva4.getCreacionUsuario());
+		assertNotNull(reserva4.getCreacionFecha());
+		assertEquals("admin", reserva4.getActualizacionUsuario());
+		assertNotNull(reserva4.getActualizacionFecha());
+		assertNotNull(reserva4.getPuesto());
+		assertEquals(2L, reserva4.getPuesto().getId());
 		assertNotNull(reserva2.getUsuario());
-		assertEquals(1L, reserva3.getUsuario().getId());
+		assertEquals(1L, reserva4.getUsuario().getId());
 	}
 
 	@Test
@@ -346,8 +371,8 @@ public class BaseReservaServiceTest extends AbstractTest {
 
 		Reserva reserva = reservas.getFirst();
 		assertNotNull(reserva);
-		assertEquals(LocalDateTime.of(2026, 10, 8, 0, 0), reserva.getFechaInicio());
-		assertEquals(LocalDateTime.of(2026, 10, 9, 0, 0), reserva.getFechaFin());
+		assertEquals(LocalDateTime.of(2150, 10, 8, 0, 0), reserva.getFechaInicio());
+		assertEquals(LocalDateTime.of(2150, 10, 9, 0, 0), reserva.getFechaFin());
 		assertEquals("admin", reserva.getCreacionUsuario());
 		assertNotNull(reserva.getCreacionFecha());
 		assertEquals("admin_update", reserva.getActualizacionUsuario());
@@ -362,12 +387,12 @@ public class BaseReservaServiceTest extends AbstractTest {
 	void findByUsuarioIdTest() {
 		List<Reserva> reservas = baseReservaService.findByUsuarioId(1L);
 		assertNotNull(reservas);
-		assertEquals(2, reservas.size());
+		assertEquals(3, reservas.size());
 
 		Reserva reserva1 = reservas.getFirst();
 		assertNotNull(reserva1);
-		assertEquals(LocalDateTime.of(2026, 10, 6, 0, 0), reserva1.getFechaInicio());
-		assertEquals(LocalDateTime.of(2026, 10, 7, 0, 0), reserva1.getFechaFin());
+		assertEquals(LocalDateTime.of(2025, 10, 6, 0, 0), reserva1.getFechaInicio());
+		assertEquals(LocalDateTime.of(2025, 10, 7, 0, 0), reserva1.getFechaFin());
 		assertEquals("admin", reserva1.getCreacionUsuario());
 		assertNotNull(reserva1.getCreacionFecha());
 		assertEquals("admin", reserva1.getActualizacionUsuario());
@@ -379,15 +404,28 @@ public class BaseReservaServiceTest extends AbstractTest {
 
 		Reserva reserva2 = reservas.get(1);
 		assertNotNull(reserva2);
-		assertEquals(LocalDateTime.of(2026, 10, 10, 0, 0), reserva2.getFechaInicio());
-		assertEquals(LocalDateTime.of(2026, 10, 11, 0, 0), reserva2.getFechaFin());
+		assertEquals(LocalDateTime.of(2150, 10, 6, 0, 0), reserva2.getFechaInicio());
+		assertEquals(LocalDateTime.of(2150, 10, 7, 0, 0), reserva2.getFechaFin());
 		assertEquals("admin", reserva2.getCreacionUsuario());
 		assertNotNull(reserva2.getCreacionFecha());
 		assertEquals("admin", reserva2.getActualizacionUsuario());
 		assertNotNull(reserva2.getActualizacionFecha());
 		assertNotNull(reserva2.getPuesto());
-		assertEquals(2L, reserva2.getPuesto().getId());
+		assertEquals(1L, reserva2.getPuesto().getId());
 		assertNotNull(reserva2.getUsuario());
 		assertEquals(1L, reserva2.getUsuario().getId());
+
+		Reserva reserva3 = reservas.get(2);
+		assertNotNull(reserva2);
+		assertEquals(LocalDateTime.of(2150, 10, 10, 0, 0), reserva3.getFechaInicio());
+		assertEquals(LocalDateTime.of(2150, 10, 11, 0, 0), reserva3.getFechaFin());
+		assertEquals("admin", reserva3.getCreacionUsuario());
+		assertNotNull(reserva3.getCreacionFecha());
+		assertEquals("admin", reserva3.getActualizacionUsuario());
+		assertNotNull(reserva3.getActualizacionFecha());
+		assertNotNull(reserva3.getPuesto());
+		assertEquals(2L, reserva3.getPuesto().getId());
+		assertNotNull(reserva3.getUsuario());
+		assertEquals(1L, reserva3.getUsuario().getId());
 	}
 }

@@ -10,5 +10,8 @@ public interface RestReservaService extends RestEntidadService<RestReservaConsul
 
 	String BEAN_NAME = "restReservaService";
 
-	List<RestReservaConsultaDTO> findByUsuarioId(Long idUsuario);
+	List<RestReservaConsultaDTO> findReservaVigenteByUsuarioId(Long idUsuario);
+
+	List<RestReservaConsultaDTO> findAllReservaVigente();
+
 }

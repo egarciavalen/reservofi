@@ -157,8 +157,8 @@ public class GestionReservaServiceTest extends AbstractTest {
 		ReservaDTO reservaDTO = gestionReservaService.findById(1L);
 		assertNotNull(reservaDTO);
 		assertNotNull(reservaDTO.getId());
-		assertEquals(LocalDateTime.of(2150, 10, 6, 0, 0), reservaDTO.getFechaInicio());
-		assertEquals(LocalDateTime.of(2150, 10, 7, 0, 0), reservaDTO.getFechaFin());
+		assertEquals(LocalDateTime.of(2025, 10, 6, 0, 0), reservaDTO.getFechaInicio());
+		assertEquals(LocalDateTime.of(2025, 10, 7, 0, 0), reservaDTO.getFechaFin());
 		assertEquals(1L, reservaDTO.getIdPuesto());
 		assertEquals(1L, reservaDTO.getIdUsuario());
 		assertEquals("Puesto 1", reservaDTO.getNombrePuesto());
@@ -170,6 +170,57 @@ public class GestionReservaServiceTest extends AbstractTest {
 	@Test
 	void findAllTest() {
 		List<ReservaDTO> reservasDTO = gestionReservaService.findAll();
+		assertNotNull(reservasDTO);
+		assertEquals(4, reservasDTO.size());
+
+		ReservaDTO reservaDTO1 = reservasDTO.getFirst();
+		assertNotNull(reservaDTO1);
+		assertNotNull(reservaDTO1.getId());
+		assertEquals(LocalDateTime.of(2025, 10, 6, 0, 0), reservaDTO1.getFechaInicio());
+		assertEquals(LocalDateTime.of(2025, 10, 7, 0, 0), reservaDTO1.getFechaFin());
+		assertEquals(1L, reservaDTO1.getIdPuesto());
+		assertEquals(1L, reservaDTO1.getIdUsuario());
+		assertEquals("Puesto 1", reservaDTO1.getNombrePuesto());
+		assertEquals("Sala 1", reservaDTO1.getNombreSala());
+		assertEquals("src/main/resources/static/images/img1.png", reservaDTO1.getRutaImagen());
+
+		ReservaDTO reservaDTO2 = reservasDTO.get(1);
+		assertNotNull(reservaDTO2);
+		assertNotNull(reservaDTO2.getId());
+		assertEquals(LocalDateTime.of(2150, 10, 6, 0, 0), reservaDTO2.getFechaInicio());
+		assertEquals(LocalDateTime.of(2150, 10, 7, 0, 0), reservaDTO2.getFechaFin());
+		assertEquals(1L, reservaDTO2.getIdPuesto());
+		assertEquals(1L, reservaDTO2.getIdUsuario());
+		assertEquals("Puesto 1", reservaDTO2.getNombrePuesto());
+		assertEquals("Sala 1", reservaDTO2.getNombreSala());
+		assertEquals("src/main/resources/static/images/img1.png", reservaDTO2.getRutaImagen());
+
+		ReservaDTO reservaDTO3 = reservasDTO.get(2);
+		assertNotNull(reservaDTO3);
+		assertNotNull(reservaDTO3.getId());
+		assertEquals(LocalDateTime.of(2150, 10, 8, 0, 0), reservaDTO3.getFechaInicio());
+		assertEquals(LocalDateTime.of(2150, 10, 9, 0, 0), reservaDTO3.getFechaFin());
+		assertEquals(2L, reservaDTO3.getIdPuesto());
+		assertEquals(2L, reservaDTO3.getIdUsuario());
+		assertEquals("Puesto 2", reservaDTO3.getNombrePuesto());
+		assertEquals("Sala 2", reservaDTO3.getNombreSala());
+		assertEquals("src/main/resources/static/images/img2.png", reservaDTO3.getRutaImagen());
+
+		ReservaDTO reservaDTO4 = reservasDTO.get(3);
+		assertNotNull(reservaDTO4);
+		assertNotNull(reservaDTO4.getId());
+		assertEquals(LocalDateTime.of(2150, 10, 10, 0, 0), reservaDTO4.getFechaInicio());
+		assertEquals(LocalDateTime.of(2150, 10, 11, 0, 0), reservaDTO4.getFechaFin());
+		assertEquals(2L, reservaDTO4.getIdPuesto());
+		assertEquals(1L, reservaDTO4.getIdUsuario());
+		assertEquals("Puesto 2", reservaDTO4.getNombrePuesto());
+		assertEquals("Sala 2", reservaDTO4.getNombreSala());
+		assertEquals("src/main/resources/static/images/img2.png", reservaDTO4.getRutaImagen());
+	}
+
+	@Test
+	void findAllReservaVigenteTest() {
+		List<ReservaDTO> reservasDTO = gestionReservaService.findAllReservaVigente();
 		assertNotNull(reservasDTO);
 		assertEquals(3, reservasDTO.size());
 
@@ -211,8 +262,8 @@ public class GestionReservaServiceTest extends AbstractTest {
 	@Test
 	void findAllByIdTest() {
 		List<Long> idsList = new ArrayList<>();
-		idsList.add(1L);
 		idsList.add(2L);
+		idsList.add(3L);
 
 		List<ReservaDTO> reservasDTO = gestionReservaService.findAllById(idsList);
 		assertNotNull(reservasDTO);
@@ -254,13 +305,13 @@ public class GestionReservaServiceTest extends AbstractTest {
 	void findByCreacionUsuarioTest() {
 		List<ReservaDTO> reservasDTO = gestionReservaService.findByCreacionUsuario("admin");
 		assertNotNull(reservasDTO);
-		assertEquals(3, reservasDTO.size());
+		assertEquals(4, reservasDTO.size());
 
 		ReservaDTO reservaDTO1 = reservasDTO.getFirst();
 		assertNotNull(reservaDTO1);
 		assertNotNull(reservaDTO1.getId());
-		assertEquals(LocalDateTime.of(2150, 10, 6, 0, 0), reservaDTO1.getFechaInicio());
-		assertEquals(LocalDateTime.of(2150, 10, 7, 0, 0), reservaDTO1.getFechaFin());
+		assertEquals(LocalDateTime.of(2025, 10, 6, 0, 0), reservaDTO1.getFechaInicio());
+		assertEquals(LocalDateTime.of(2025, 10, 7, 0, 0), reservaDTO1.getFechaFin());
 		assertEquals(1L, reservaDTO1.getIdPuesto());
 		assertEquals(1L, reservaDTO1.getIdUsuario());
 		assertEquals("Puesto 1", reservaDTO1.getNombrePuesto());
@@ -270,24 +321,35 @@ public class GestionReservaServiceTest extends AbstractTest {
 		ReservaDTO reservaDTO2 = reservasDTO.get(1);
 		assertNotNull(reservaDTO2);
 		assertNotNull(reservaDTO2.getId());
-		assertEquals(LocalDateTime.of(2150, 10, 8, 0, 0), reservaDTO2.getFechaInicio());
-		assertEquals(LocalDateTime.of(2150, 10, 9, 0, 0), reservaDTO2.getFechaFin());
-		assertEquals(2L, reservaDTO2.getIdPuesto());
-		assertEquals(2L, reservaDTO2.getIdUsuario());
-		assertEquals("Puesto 2", reservaDTO2.getNombrePuesto());
-		assertEquals("Sala 2", reservaDTO2.getNombreSala());
-		assertEquals("src/main/resources/static/images/img2.png", reservaDTO2.getRutaImagen());
+		assertEquals(LocalDateTime.of(2150, 10, 6, 0, 0), reservaDTO2.getFechaInicio());
+		assertEquals(LocalDateTime.of(2150, 10, 7, 0, 0), reservaDTO2.getFechaFin());
+		assertEquals(1L, reservaDTO2.getIdPuesto());
+		assertEquals(1L, reservaDTO2.getIdUsuario());
+		assertEquals("Puesto 1", reservaDTO2.getNombrePuesto());
+		assertEquals("Sala 1", reservaDTO2.getNombreSala());
+		assertEquals("src/main/resources/static/images/img1.png", reservaDTO2.getRutaImagen());
 
 		ReservaDTO reservaDTO3 = reservasDTO.get(2);
 		assertNotNull(reservaDTO3);
 		assertNotNull(reservaDTO3.getId());
-		assertEquals(LocalDateTime.of(2150, 10, 10, 0, 0), reservaDTO3.getFechaInicio());
-		assertEquals(LocalDateTime.of(2150, 10, 11, 0, 0), reservaDTO3.getFechaFin());
+		assertEquals(LocalDateTime.of(2150, 10, 8, 0, 0), reservaDTO3.getFechaInicio());
+		assertEquals(LocalDateTime.of(2150, 10, 9, 0, 0), reservaDTO3.getFechaFin());
 		assertEquals(2L, reservaDTO3.getIdPuesto());
-		assertEquals(1L, reservaDTO3.getIdUsuario());
+		assertEquals(2L, reservaDTO3.getIdUsuario());
 		assertEquals("Puesto 2", reservaDTO3.getNombrePuesto());
 		assertEquals("Sala 2", reservaDTO3.getNombreSala());
 		assertEquals("src/main/resources/static/images/img2.png", reservaDTO3.getRutaImagen());
+
+		ReservaDTO reservaDTO4 = reservasDTO.get(3);
+		assertNotNull(reservaDTO4);
+		assertNotNull(reservaDTO4.getId());
+		assertEquals(LocalDateTime.of(2150, 10, 10, 0, 0), reservaDTO4.getFechaInicio());
+		assertEquals(LocalDateTime.of(2150, 10, 11, 0, 0), reservaDTO4.getFechaFin());
+		assertEquals(2L, reservaDTO4.getIdPuesto());
+		assertEquals(1L, reservaDTO4.getIdUsuario());
+		assertEquals("Puesto 2", reservaDTO4.getNombrePuesto());
+		assertEquals("Sala 2", reservaDTO4.getNombreSala());
+		assertEquals("src/main/resources/static/images/img2.png", reservaDTO4.getRutaImagen());
 	}
 
 	@Test
@@ -311,6 +373,46 @@ public class GestionReservaServiceTest extends AbstractTest {
 	@Test
 	void findByUsuarioIdTest() {
 		List<ReservaDTO> reservasDTO = gestionReservaService.findByUsuarioId(1L);
+		assertNotNull(reservasDTO);
+		assertEquals(3, reservasDTO.size());
+
+		ReservaDTO reservaDTO1 = reservasDTO.getFirst();
+		assertNotNull(reservaDTO1);
+		assertNotNull(reservaDTO1.getId());
+		assertEquals(LocalDateTime.of(2025, 10, 6, 0, 0), reservaDTO1.getFechaInicio());
+		assertEquals(LocalDateTime.of(2025, 10, 7, 0, 0), reservaDTO1.getFechaFin());
+		assertEquals(1L, reservaDTO1.getIdPuesto());
+		assertEquals(1L, reservaDTO1.getIdUsuario());
+		assertEquals("Puesto 1", reservaDTO1.getNombrePuesto());
+		assertEquals("Sala 1", reservaDTO1.getNombreSala());
+		assertEquals("src/main/resources/static/images/img1.png", reservaDTO1.getRutaImagen());
+
+		ReservaDTO reservaDTO2 = reservasDTO.get(1);
+		assertNotNull(reservaDTO2);
+		assertNotNull(reservaDTO2.getId());
+		assertEquals(LocalDateTime.of(2150, 10, 6, 0, 0), reservaDTO2.getFechaInicio());
+		assertEquals(LocalDateTime.of(2150, 10, 7, 0, 0), reservaDTO2.getFechaFin());
+		assertEquals(1L, reservaDTO2.getIdPuesto());
+		assertEquals(1L, reservaDTO2.getIdUsuario());
+		assertEquals("Puesto 1", reservaDTO2.getNombrePuesto());
+		assertEquals("Sala 1", reservaDTO2.getNombreSala());
+		assertEquals("src/main/resources/static/images/img1.png", reservaDTO2.getRutaImagen());
+
+		ReservaDTO reservaDTO3 = reservasDTO.get(2);
+		assertNotNull(reservaDTO3);
+		assertNotNull(reservaDTO3.getId());
+		assertEquals(LocalDateTime.of(2150, 10, 10, 0, 0), reservaDTO3.getFechaInicio());
+		assertEquals(LocalDateTime.of(2150, 10, 11, 0, 0), reservaDTO3.getFechaFin());
+		assertEquals(2L, reservaDTO3.getIdPuesto());
+		assertEquals(1L, reservaDTO3.getIdUsuario());
+		assertEquals("Puesto 2", reservaDTO3.getNombrePuesto());
+		assertEquals("Sala 2", reservaDTO3.getNombreSala());
+		assertEquals("src/main/resources/static/images/img2.png", reservaDTO3.getRutaImagen());
+	}
+
+	@Test
+	void findReservaVigenteByUsuarioIdTest() {
+		List<ReservaDTO> reservasDTO = gestionReservaService.findReservaVigenteByUsuarioId(1L);
 		assertNotNull(reservasDTO);
 		assertEquals(2, reservasDTO.size());
 

@@ -113,6 +113,29 @@ public class GestionReservaServiceImpl extends AbstractGestionEntidadServiceImpl
 	}
 
 	@Override
+	public List<ReservaDTO> findReservaVigenteByUsuarioId(Long idUsuario) {
+		List<Reserva> entidadList = baseReservaService.findByUsuarioId(idUsuario);
+
+		// Se filtra la lista de reservas obtenidas, excluyendo aquellas que tengan fecha de fin menor al día actual
+		LocalDate fechaActual = LocalDate.now();
+		List<Reserva> entidadListFiltered = entidadList.stream().filter(entidad -> fechaActual.isEqual(entidad.getFechaFin().toLocalDate()) || fechaActual.isBefore(entidad.getFechaFin().toLocalDate())).toList();
+
+		return reservaMapper.entidadADTOList(entidadListFiltered);
+	}
+
+	@Override
+	public List<ReservaDTO> findAllReservaVigente() {
+		List<Reserva> entidadList = baseReservaService.findAll();
+
+		// Se filtra la lista de reservas obtenidas, excluyendo aquellas que tengan fecha de fin menor al día actual
+		LocalDate fechaActual = LocalDate.now();
+		List<Reserva> entidadListFiltered = entidadList.stream().filter(entidad -> fechaActual.isEqual(entidad.getFechaFin().toLocalDate()) || fechaActual.isBefore(entidad.getFechaFin().toLocalDate())).toList();
+
+		return reservaMapper.entidadADTOList(entidadListFiltered);
+	}
+
+
+	@Override
 	public void deleteByPuestoId(Long idPuesto) {
 
 		// Se hace de esta forma para facilitar la depuración en caso de ser necesario
