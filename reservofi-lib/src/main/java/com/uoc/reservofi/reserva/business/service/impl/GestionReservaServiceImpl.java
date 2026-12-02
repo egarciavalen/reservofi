@@ -14,6 +14,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.List;
 import java.util.Objects;
@@ -137,11 +138,14 @@ public class GestionReservaServiceImpl extends AbstractGestionEntidadServiceImpl
 			throw new GestionException("La fecha de fin no puede ser anterior a la fecha de inicio.");
 		}
 
+		// La fecha de inicio no puede ser anterior al día actual
+		if (dto.getFechaInicio().toLocalDate().isBefore(LocalDate.now())) {
+			throw new GestionException("La fecha de inicio no puede ser inferior a la fecha actual.");
+		}
+
 		// No se puede hacer una reserva con una diferencia superior a 7 días
 		double milisegundosInicio = dto.getFechaInicio().atZone(ZoneId.systemDefault()).toInstant().toEpochMilli();
 		double milisegundosFin = dto.getFechaFin().atZone(ZoneId.systemDefault()).toInstant().toEpochMilli();
-
-		double total = milisegundosFin - milisegundosInicio;
 
 		// 7 días son 604800000 milisegundos
 		if ((milisegundosFin - milisegundosInicio) >= 604800000) {
@@ -154,8 +158,7 @@ public class GestionReservaServiceImpl extends AbstractGestionEntidadServiceImpl
 
 		// No se puede reservar el mismo día y a la misma hora para un mismo usuario
 		for (ReservaDTO reservaUsuario : reservaUsuarioDTOList) {
-			if (dto.getFechaInicio().isAfter(reservaUsuario.getFechaInicio()) && dto.getFechaInicio().isBefore(reservaUsuario.getFechaFin())
-					|| dto.getFechaFin().isAfter(reservaUsuario.getFechaInicio()) && dto.getFechaFin().isBefore(reservaUsuario.getFechaFin())
+			if (dto.getFechaInicio().isBefore(reservaUsuario.getFechaFin()) && dto.getFechaFin().isAfter(reservaUsuario.getFechaInicio())
 			) {
 				throw new GestionException("La reserva que se quiere hacer coincide con otra reserva propia en el sistema.");
 			}
@@ -163,8 +166,7 @@ public class GestionReservaServiceImpl extends AbstractGestionEntidadServiceImpl
 
 		// Dos usuarios no pueden tener reservado el mismo sitio a la misma hora en el mismo sitio
 		for (ReservaDTO reservaTotal : reservaDTOList) {
-			if (dto.getFechaInicio().isAfter(reservaTotal.getFechaInicio()) && dto.getFechaInicio().isBefore(reservaTotal.getFechaFin())
-					|| dto.getFechaFin().isAfter(reservaTotal.getFechaInicio()) && dto.getFechaFin().isBefore(reservaTotal.getFechaFin())) {
+			if (dto.getFechaInicio().isBefore(reservaTotal.getFechaFin()) && dto.getFechaFin().isAfter(reservaTotal.getFechaInicio())) {
 				// Comprobación adicional: tiene que ser en el mismo puesto
 				if (Objects.equals(dto.getIdPuesto(), reservaTotal.getIdPuesto())) {
 					throw new GestionException("La reserva que se quiere hacer coincide con otra reserva hecha por otro usuario.");

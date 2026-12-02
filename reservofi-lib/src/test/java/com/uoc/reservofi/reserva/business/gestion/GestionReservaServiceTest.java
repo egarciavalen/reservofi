@@ -23,16 +23,16 @@ public class GestionReservaServiceTest extends AbstractTest {
 	@Test
 	void insertTest() {
 		ReservaDTO reservaDTO = new ReservaDTO();
-		reservaDTO.setFechaInicio(LocalDateTime.of(2026, 10, 10, 0, 0));
-		reservaDTO.setFechaFin(LocalDateTime.of(2026, 10, 11, 0, 0));
+		reservaDTO.setFechaInicio(LocalDateTime.of(2151, 10, 10, 0, 0));
+		reservaDTO.setFechaFin(LocalDateTime.of(2151, 10, 11, 0, 0));
 		reservaDTO.setIdPuesto(1L);
 		reservaDTO.setIdUsuario(1L);
 
 		ReservaDTO insertado = gestionReservaService.insert(reservaDTO);
 		assertNotNull(insertado);
 		assertNotNull(insertado.getId());
-		assertEquals(LocalDateTime.of(2026, 10, 10, 0, 0), insertado.getFechaInicio());
-		assertEquals(LocalDateTime.of(2026, 10, 11, 0, 0), insertado.getFechaFin());
+		assertEquals(LocalDateTime.of(2151, 10, 10, 0, 0), insertado.getFechaInicio());
+		assertEquals(LocalDateTime.of(2151, 10, 11, 0, 0), insertado.getFechaFin());
 		assertEquals(1L, insertado.getIdPuesto());
 		assertEquals(1L, insertado.getIdUsuario());
 		assertEquals("Puesto 1", insertado.getNombrePuesto());
@@ -129,16 +129,16 @@ public class GestionReservaServiceTest extends AbstractTest {
 	void updateTest() {
 		ReservaDTO reservaDTO = new ReservaDTO();
 		reservaDTO.setId(1L); // ID existente
-		reservaDTO.setFechaInicio(LocalDateTime.of(2026, 10, 10, 0, 0));
-		reservaDTO.setFechaFin(LocalDateTime.of(2026, 10, 11, 0, 0));
+		reservaDTO.setFechaInicio(LocalDateTime.of(2150, 10, 10, 0, 0));
+		reservaDTO.setFechaFin(LocalDateTime.of(2150, 10, 11, 0, 0));
 		reservaDTO.setIdPuesto(1L);
 		reservaDTO.setIdUsuario(2L); // Cambio de usuario
 
 		ReservaDTO actualizado = gestionReservaService.update(reservaDTO);
 		assertNotNull(actualizado);
 		assertNotNull(actualizado.getId());
-		assertEquals(LocalDateTime.of(2026, 10, 10, 0, 0), reservaDTO.getFechaInicio());
-		assertEquals(LocalDateTime.of(2026, 10, 11, 0, 0), reservaDTO.getFechaFin());
+		assertEquals(LocalDateTime.of(2150, 10, 10, 0, 0), reservaDTO.getFechaInicio());
+		assertEquals(LocalDateTime.of(2150, 10, 11, 0, 0), reservaDTO.getFechaFin());
 		assertEquals(1L, actualizado.getIdPuesto());
 		assertEquals(2L, actualizado.getIdUsuario());
 	}
@@ -157,8 +157,8 @@ public class GestionReservaServiceTest extends AbstractTest {
 		ReservaDTO reservaDTO = gestionReservaService.findById(1L);
 		assertNotNull(reservaDTO);
 		assertNotNull(reservaDTO.getId());
-		assertEquals(LocalDateTime.of(2026, 10, 6, 0, 0), reservaDTO.getFechaInicio());
-		assertEquals(LocalDateTime.of(2026, 10, 7, 0, 0), reservaDTO.getFechaFin());
+		assertEquals(LocalDateTime.of(2150, 10, 6, 0, 0), reservaDTO.getFechaInicio());
+		assertEquals(LocalDateTime.of(2150, 10, 7, 0, 0), reservaDTO.getFechaFin());
 		assertEquals(1L, reservaDTO.getIdPuesto());
 		assertEquals(1L, reservaDTO.getIdUsuario());
 		assertEquals("Puesto 1", reservaDTO.getNombrePuesto());
@@ -176,8 +176,8 @@ public class GestionReservaServiceTest extends AbstractTest {
 		ReservaDTO reservaDTO1 = reservasDTO.getFirst();
 		assertNotNull(reservaDTO1);
 		assertNotNull(reservaDTO1.getId());
-		assertEquals(LocalDateTime.of(2026, 10, 6, 0, 0), reservaDTO1.getFechaInicio());
-		assertEquals(LocalDateTime.of(2026, 10, 7, 0, 0), reservaDTO1.getFechaFin());
+		assertEquals(LocalDateTime.of(2150, 10, 6, 0, 0), reservaDTO1.getFechaInicio());
+		assertEquals(LocalDateTime.of(2150, 10, 7, 0, 0), reservaDTO1.getFechaFin());
 		assertEquals(1L, reservaDTO1.getIdPuesto());
 		assertEquals(1L, reservaDTO1.getIdUsuario());
 		assertEquals("Puesto 1", reservaDTO1.getNombrePuesto());
@@ -187,8 +187,8 @@ public class GestionReservaServiceTest extends AbstractTest {
 		ReservaDTO reservaDTO2 = reservasDTO.get(1);
 		assertNotNull(reservaDTO2);
 		assertNotNull(reservaDTO2.getId());
-		assertEquals(LocalDateTime.of(2026, 10, 8, 0, 0), reservaDTO2.getFechaInicio());
-		assertEquals(LocalDateTime.of(2026, 10, 9, 0, 0), reservaDTO2.getFechaFin());
+		assertEquals(LocalDateTime.of(2150, 10, 8, 0, 0), reservaDTO2.getFechaInicio());
+		assertEquals(LocalDateTime.of(2150, 10, 9, 0, 0), reservaDTO2.getFechaFin());
 		assertEquals(2L, reservaDTO2.getIdPuesto());
 		assertEquals(2L, reservaDTO2.getIdUsuario());
 		assertEquals("Puesto 2", reservaDTO2.getNombrePuesto());
@@ -198,8 +198,8 @@ public class GestionReservaServiceTest extends AbstractTest {
 		ReservaDTO reservaDTO3 = reservasDTO.get(2);
 		assertNotNull(reservaDTO3);
 		assertNotNull(reservaDTO3.getId());
-		assertEquals(LocalDateTime.of(2026, 10, 10, 0, 0), reservaDTO3.getFechaInicio());
-		assertEquals(LocalDateTime.of(2026, 10, 11, 0, 0), reservaDTO3.getFechaFin());
+		assertEquals(LocalDateTime.of(2150, 10, 10, 0, 0), reservaDTO3.getFechaInicio());
+		assertEquals(LocalDateTime.of(2150, 10, 11, 0, 0), reservaDTO3.getFechaFin());
 		assertEquals(2L, reservaDTO3.getIdPuesto());
 		assertEquals(1L, reservaDTO3.getIdUsuario());
 		assertEquals("Puesto 2", reservaDTO3.getNombrePuesto());
@@ -221,8 +221,8 @@ public class GestionReservaServiceTest extends AbstractTest {
 		ReservaDTO reservaDTO1 = reservasDTO.getFirst();
 		assertNotNull(reservaDTO1);
 		assertNotNull(reservaDTO1.getId());
-		assertEquals(LocalDateTime.of(2026, 10, 6, 0, 0), reservaDTO1.getFechaInicio());
-		assertEquals(LocalDateTime.of(2026, 10, 7, 0, 0), reservaDTO1.getFechaFin());
+		assertEquals(LocalDateTime.of(2150, 10, 6, 0, 0), reservaDTO1.getFechaInicio());
+		assertEquals(LocalDateTime.of(2150, 10, 7, 0, 0), reservaDTO1.getFechaFin());
 		assertEquals(1L, reservaDTO1.getIdPuesto());
 		assertEquals(1L, reservaDTO1.getIdUsuario());
 		assertEquals("Puesto 1", reservaDTO1.getNombrePuesto());
@@ -232,8 +232,8 @@ public class GestionReservaServiceTest extends AbstractTest {
 		ReservaDTO reservaDTO2 = reservasDTO.get(1);
 		assertNotNull(reservaDTO2);
 		assertNotNull(reservaDTO2.getId());
-		assertEquals(LocalDateTime.of(2026, 10, 8, 0, 0), reservaDTO2.getFechaInicio());
-		assertEquals(LocalDateTime.of(2026, 10, 9, 0, 0), reservaDTO2.getFechaFin());
+		assertEquals(LocalDateTime.of(2150, 10, 8, 0, 0), reservaDTO2.getFechaInicio());
+		assertEquals(LocalDateTime.of(2150, 10, 9, 0, 0), reservaDTO2.getFechaFin());
 		assertEquals(2L, reservaDTO2.getIdPuesto());
 		assertEquals(2L, reservaDTO2.getIdUsuario());
 		assertEquals("Puesto 2", reservaDTO2.getNombrePuesto());
@@ -259,8 +259,8 @@ public class GestionReservaServiceTest extends AbstractTest {
 		ReservaDTO reservaDTO1 = reservasDTO.getFirst();
 		assertNotNull(reservaDTO1);
 		assertNotNull(reservaDTO1.getId());
-		assertEquals(LocalDateTime.of(2026, 10, 6, 0, 0), reservaDTO1.getFechaInicio());
-		assertEquals(LocalDateTime.of(2026, 10, 7, 0, 0), reservaDTO1.getFechaFin());
+		assertEquals(LocalDateTime.of(2150, 10, 6, 0, 0), reservaDTO1.getFechaInicio());
+		assertEquals(LocalDateTime.of(2150, 10, 7, 0, 0), reservaDTO1.getFechaFin());
 		assertEquals(1L, reservaDTO1.getIdPuesto());
 		assertEquals(1L, reservaDTO1.getIdUsuario());
 		assertEquals("Puesto 1", reservaDTO1.getNombrePuesto());
@@ -270,8 +270,8 @@ public class GestionReservaServiceTest extends AbstractTest {
 		ReservaDTO reservaDTO2 = reservasDTO.get(1);
 		assertNotNull(reservaDTO2);
 		assertNotNull(reservaDTO2.getId());
-		assertEquals(LocalDateTime.of(2026, 10, 8, 0, 0), reservaDTO2.getFechaInicio());
-		assertEquals(LocalDateTime.of(2026, 10, 9, 0, 0), reservaDTO2.getFechaFin());
+		assertEquals(LocalDateTime.of(2150, 10, 8, 0, 0), reservaDTO2.getFechaInicio());
+		assertEquals(LocalDateTime.of(2150, 10, 9, 0, 0), reservaDTO2.getFechaFin());
 		assertEquals(2L, reservaDTO2.getIdPuesto());
 		assertEquals(2L, reservaDTO2.getIdUsuario());
 		assertEquals("Puesto 2", reservaDTO2.getNombrePuesto());
@@ -281,8 +281,8 @@ public class GestionReservaServiceTest extends AbstractTest {
 		ReservaDTO reservaDTO3 = reservasDTO.get(2);
 		assertNotNull(reservaDTO3);
 		assertNotNull(reservaDTO3.getId());
-		assertEquals(LocalDateTime.of(2026, 10, 10, 0, 0), reservaDTO3.getFechaInicio());
-		assertEquals(LocalDateTime.of(2026, 10, 11, 0, 0), reservaDTO3.getFechaFin());
+		assertEquals(LocalDateTime.of(2150, 10, 10, 0, 0), reservaDTO3.getFechaInicio());
+		assertEquals(LocalDateTime.of(2150, 10, 11, 0, 0), reservaDTO3.getFechaFin());
 		assertEquals(2L, reservaDTO3.getIdPuesto());
 		assertEquals(1L, reservaDTO3.getIdUsuario());
 		assertEquals("Puesto 2", reservaDTO3.getNombrePuesto());
@@ -299,8 +299,8 @@ public class GestionReservaServiceTest extends AbstractTest {
 		ReservaDTO reservaDTO = reservasDTO.getFirst();
 		assertNotNull(reservaDTO);
 		assertNotNull(reservaDTO.getId());
-		assertEquals(LocalDateTime.of(2026, 10, 8, 0, 0), reservaDTO.getFechaInicio());
-		assertEquals(LocalDateTime.of(2026, 10, 9, 0, 0), reservaDTO.getFechaFin());
+		assertEquals(LocalDateTime.of(2150, 10, 8, 0, 0), reservaDTO.getFechaInicio());
+		assertEquals(LocalDateTime.of(2150, 10, 9, 0, 0), reservaDTO.getFechaFin());
 		assertEquals(2L, reservaDTO.getIdPuesto());
 		assertEquals(2L, reservaDTO.getIdUsuario());
 		assertEquals("Puesto 2", reservaDTO.getNombrePuesto());
@@ -317,8 +317,8 @@ public class GestionReservaServiceTest extends AbstractTest {
 		ReservaDTO reservaDTO1 = reservasDTO.getFirst();
 		assertNotNull(reservaDTO1);
 		assertNotNull(reservaDTO1.getId());
-		assertEquals(LocalDateTime.of(2026, 10, 6, 0, 0), reservaDTO1.getFechaInicio());
-		assertEquals(LocalDateTime.of(2026, 10, 7, 0, 0), reservaDTO1.getFechaFin());
+		assertEquals(LocalDateTime.of(2150, 10, 6, 0, 0), reservaDTO1.getFechaInicio());
+		assertEquals(LocalDateTime.of(2150, 10, 7, 0, 0), reservaDTO1.getFechaFin());
 		assertEquals(1L, reservaDTO1.getIdPuesto());
 		assertEquals(1L, reservaDTO1.getIdUsuario());
 		assertEquals("Puesto 1", reservaDTO1.getNombrePuesto());
@@ -328,8 +328,8 @@ public class GestionReservaServiceTest extends AbstractTest {
 		ReservaDTO reservaDTO2 = reservasDTO.get(1);
 		assertNotNull(reservaDTO2);
 		assertNotNull(reservaDTO2.getId());
-		assertEquals(LocalDateTime.of(2026, 10, 10, 0, 0), reservaDTO2.getFechaInicio());
-		assertEquals(LocalDateTime.of(2026, 10, 11, 0, 0), reservaDTO2.getFechaFin());
+		assertEquals(LocalDateTime.of(2150, 10, 10, 0, 0), reservaDTO2.getFechaInicio());
+		assertEquals(LocalDateTime.of(2150, 10, 11, 0, 0), reservaDTO2.getFechaFin());
 		assertEquals(2L, reservaDTO2.getIdPuesto());
 		assertEquals(1L, reservaDTO2.getIdUsuario());
 		assertEquals("Puesto 2", reservaDTO2.getNombrePuesto());
@@ -345,8 +345,8 @@ public class GestionReservaServiceTest extends AbstractTest {
 		// Caso de una reserva que NO entra en conflicto con las demás
 
 		ReservaDTO reservaDTO = new ReservaDTO();
-		reservaDTO.setFechaInicio(LocalDateTime.of(2026, 11, 10, 0, 0));
-		reservaDTO.setFechaFin(LocalDateTime.of(2026, 11, 11, 0, 0));
+		reservaDTO.setFechaInicio(LocalDateTime.of(2150, 11, 10, 0, 0));
+		reservaDTO.setFechaFin(LocalDateTime.of(2150, 11, 11, 0, 0));
 		reservaDTO.setIdPuesto(1L);
 		reservaDTO.setIdUsuario(1L);
 
@@ -368,8 +368,8 @@ public class GestionReservaServiceTest extends AbstractTest {
 		reservaDTO.setIdUsuario(1L);
 
 		// Escenario 1: diferentes años
-		reservaDTO.setFechaInicio(LocalDateTime.of(2027, 11, 11, 0, 0));
-		reservaDTO.setFechaFin(LocalDateTime.of(2026, 11, 11, 0, 0));
+		reservaDTO.setFechaInicio(LocalDateTime.of(2151, 11, 11, 0, 0));
+		reservaDTO.setFechaFin(LocalDateTime.of(2150, 11, 11, 0, 0));
 		try {
 			gestionReservaService.validarReserva(reservaDTO);
 			fail("Se esperaba una excepción GestionException");
@@ -378,8 +378,8 @@ public class GestionReservaServiceTest extends AbstractTest {
 		}
 
 		// Escenario 2: diferentes meses
-		reservaDTO.setFechaInicio(LocalDateTime.of(2026, 12, 11, 0, 0));
-		reservaDTO.setFechaFin(LocalDateTime.of(2026, 11, 11, 0, 0));
+		reservaDTO.setFechaInicio(LocalDateTime.of(2150, 12, 11, 0, 0));
+		reservaDTO.setFechaFin(LocalDateTime.of(2150, 11, 11, 0, 0));
 		try {
 			gestionReservaService.validarReserva(reservaDTO);
 			fail("Se esperaba una excepción GestionException");
@@ -388,8 +388,8 @@ public class GestionReservaServiceTest extends AbstractTest {
 		}
 
 		// Escenario 3: diferentes días
-		reservaDTO.setFechaInicio(LocalDateTime.of(2026, 11, 12, 0, 0));
-		reservaDTO.setFechaFin(LocalDateTime.of(2026, 11, 11, 0, 0));
+		reservaDTO.setFechaInicio(LocalDateTime.of(2150, 11, 12, 0, 0));
+		reservaDTO.setFechaFin(LocalDateTime.of(2150, 11, 11, 0, 0));
 		try {
 			gestionReservaService.validarReserva(reservaDTO);
 			fail("Se esperaba una excepción GestionException");
@@ -398,8 +398,8 @@ public class GestionReservaServiceTest extends AbstractTest {
 		}
 
 		// Escenario 4: diferentes horas
-		reservaDTO.setFechaInicio(LocalDateTime.of(2026, 11, 11, 1, 0));
-		reservaDTO.setFechaFin(LocalDateTime.of(2026, 11, 11, 0, 0));
+		reservaDTO.setFechaInicio(LocalDateTime.of(2150, 11, 11, 1, 0));
+		reservaDTO.setFechaFin(LocalDateTime.of(2150, 11, 11, 0, 0));
 		try {
 			gestionReservaService.validarReserva(reservaDTO);
 			fail("Se esperaba una excepción GestionException");
@@ -408,8 +408,8 @@ public class GestionReservaServiceTest extends AbstractTest {
 		}
 
 		// Escenario 5: diferentes minutos
-		reservaDTO.setFechaInicio(LocalDateTime.of(2026, 11, 11, 0, 1));
-		reservaDTO.setFechaFin(LocalDateTime.of(2026, 11, 11, 0, 0));
+		reservaDTO.setFechaInicio(LocalDateTime.of(2150, 11, 11, 0, 1));
+		reservaDTO.setFechaFin(LocalDateTime.of(2150, 11, 11, 0, 0));
 		try {
 			gestionReservaService.validarReserva(reservaDTO);
 			fail("Se esperaba una excepción GestionException");
@@ -429,8 +429,8 @@ public class GestionReservaServiceTest extends AbstractTest {
 		// Se establece entre la fecha de inicio y la de fin una diferencia semanal menor de 7 días
 
 		// Escenario 1: diferencia semanal por año
-		reservaDTO.setFechaInicio(LocalDateTime.of(2026, 11, 11, 0, 0));
-		reservaDTO.setFechaFin(LocalDateTime.of(2027, 11, 11, 0, 0));
+		reservaDTO.setFechaInicio(LocalDateTime.of(2150, 11, 11, 0, 0));
+		reservaDTO.setFechaFin(LocalDateTime.of(2151, 11, 11, 0, 0));
 		try {
 			gestionReservaService.validarReserva(reservaDTO);
 			fail("Se esperaba una excepción GestionException");
@@ -439,8 +439,8 @@ public class GestionReservaServiceTest extends AbstractTest {
 		}
 
 		// Escenario 2: diferencia semanal por mes
-		reservaDTO.setFechaInicio(LocalDateTime.of(2026, 11, 11, 0, 0));
-		reservaDTO.setFechaFin(LocalDateTime.of(2026, 12, 11, 0, 0));
+		reservaDTO.setFechaInicio(LocalDateTime.of(2150, 11, 11, 0, 0));
+		reservaDTO.setFechaFin(LocalDateTime.of(2150, 12, 11, 0, 0));
 		try {
 			gestionReservaService.validarReserva(reservaDTO);
 			fail("Se esperaba una excepción GestionException");
@@ -449,8 +449,8 @@ public class GestionReservaServiceTest extends AbstractTest {
 		}
 
 		// Escenario 3: diferencia semanal por días, horas y minutos
-		reservaDTO.setFechaInicio(LocalDateTime.of(2026, 11, 11, 10, 32));
-		reservaDTO.setFechaFin(LocalDateTime.of(2026, 11, 18, 10, 32));
+		reservaDTO.setFechaInicio(LocalDateTime.of(2150, 11, 11, 10, 32));
+		reservaDTO.setFechaFin(LocalDateTime.of(2150, 11, 18, 10, 32));
 		try {
 			gestionReservaService.validarReserva(reservaDTO);
 			fail("Se esperaba una excepción GestionException");
@@ -459,8 +459,8 @@ public class GestionReservaServiceTest extends AbstractTest {
 		}
 
 		// Escenario 4: se comprueba por 1 segundo que no salte la validación a los 7 días
-		reservaDTO.setFechaInicio(LocalDateTime.of(2026, 11, 11, 10, 32));
-		reservaDTO.setFechaFin(LocalDateTime.of(2026, 11, 18, 10, 31));
+		reservaDTO.setFechaInicio(LocalDateTime.of(2150, 11, 11, 10, 32));
+		reservaDTO.setFechaFin(LocalDateTime.of(2150, 11, 18, 10, 31));
 		try {
 			gestionReservaService.validarReserva(reservaDTO);
 		} catch (GestionException e) {
@@ -479,8 +479,8 @@ public class GestionReservaServiceTest extends AbstractTest {
 		// Esto debería saltar INDEPENDIENTEMENTE de si es el mismo puesto o no; puesto que la persona no puede estar en dos sitios a la vez
 
 		// Escenario 1: está en el rango de la fecha y la abarca por completo (para un mismo puesto)
-		reservaDTO.setFechaInicio(LocalDateTime.of(2026, 10, 6, 10, 0));
-		reservaDTO.setFechaFin(LocalDateTime.of(2026, 10, 6, 20, 0));
+		reservaDTO.setFechaInicio(LocalDateTime.of(2150, 10, 6, 10, 0));
+		reservaDTO.setFechaFin(LocalDateTime.of(2150, 10, 6, 20, 0));
 		try {
 			gestionReservaService.validarReserva(reservaDTO);
 			fail("Se esperaba una excepción GestionException");
@@ -489,8 +489,8 @@ public class GestionReservaServiceTest extends AbstractTest {
 		}
 
 		// Escenario 2: está en el rango de la fecha, cubriendo la fecha de inicio (para un mismo puesto)
-		reservaDTO.setFechaInicio(LocalDateTime.of(2026, 10, 6, 22, 29));
-		reservaDTO.setFechaFin(LocalDateTime.of(2026, 10, 7, 0, 0));
+		reservaDTO.setFechaInicio(LocalDateTime.of(2150, 10, 6, 22, 29));
+		reservaDTO.setFechaFin(LocalDateTime.of(2150, 10, 7, 0, 0));
 		try {
 			gestionReservaService.validarReserva(reservaDTO);
 			fail("Se esperaba una excepción GestionException");
@@ -499,8 +499,8 @@ public class GestionReservaServiceTest extends AbstractTest {
 		}
 
 		// Escenario 3: está en el rango de la fecha, cubriendo la fecha de fin (para un mismo puesto)
-		reservaDTO.setFechaInicio(LocalDateTime.of(2026, 10, 4, 0, 0));
-		reservaDTO.setFechaFin(LocalDateTime.of(2026, 10, 6, 10, 31));
+		reservaDTO.setFechaInicio(LocalDateTime.of(2150, 10, 4, 0, 0));
+		reservaDTO.setFechaFin(LocalDateTime.of(2150, 10, 6, 10, 31));
 		try {
 			gestionReservaService.validarReserva(reservaDTO);
 			fail("Se esperaba una excepción GestionException");
@@ -509,8 +509,8 @@ public class GestionReservaServiceTest extends AbstractTest {
 		}
 
 		// Escenario 4: se pone una fecha que entra en conflicto con una reserva en otro puesto (tanto la fecha de inicio como de fin están en rango)
-		reservaDTO.setFechaInicio(LocalDateTime.of(2026, 10, 10, 10, 35));
-		reservaDTO.setFechaFin(LocalDateTime.of(2026, 10, 10, 15, 31));
+		reservaDTO.setFechaInicio(LocalDateTime.of(2150, 10, 10, 10, 35));
+		reservaDTO.setFechaFin(LocalDateTime.of(2150, 10, 10, 15, 31));
 		try {
 			gestionReservaService.validarReserva(reservaDTO);
 			fail("Se esperaba una excepción GestionException");
@@ -519,8 +519,8 @@ public class GestionReservaServiceTest extends AbstractTest {
 		}
 
 		// Escenario 5: se pone una fecha que entra en conflicto con una reserva en otro puesto (la fecha de inicio está en rango)
-		reservaDTO.setFechaInicio(LocalDateTime.of(2026, 10, 10, 10, 35));
-		reservaDTO.setFechaFin(LocalDateTime.of(2026, 10, 11, 15, 31));
+		reservaDTO.setFechaInicio(LocalDateTime.of(2150, 10, 10, 10, 35));
+		reservaDTO.setFechaFin(LocalDateTime.of(2150, 10, 11, 15, 31));
 		try {
 			gestionReservaService.validarReserva(reservaDTO);
 			fail("Se esperaba una excepción GestionException");
@@ -529,8 +529,8 @@ public class GestionReservaServiceTest extends AbstractTest {
 		}
 
 		// Escenario 6: se pone una fecha que entra en conflicto con una reserva en otro puesto (la fecha de fin está en rango)
-		reservaDTO.setFechaInicio(LocalDateTime.of(2026, 10, 9, 10, 35));
-		reservaDTO.setFechaFin(LocalDateTime.of(2026, 10, 10, 15, 31));
+		reservaDTO.setFechaInicio(LocalDateTime.of(2150, 10, 9, 10, 35));
+		reservaDTO.setFechaFin(LocalDateTime.of(2150, 10, 10, 15, 31));
 		try {
 			gestionReservaService.validarReserva(reservaDTO);
 			fail("Se esperaba una excepción GestionException");
@@ -550,8 +550,8 @@ public class GestionReservaServiceTest extends AbstractTest {
 		// En el caso de que se compare con otros usuarios, únicamente saltará la validación si se trata DEL MISMO PUESTO
 
 		// Escenario 1: está en el rango de la fecha y la abarca por completo (para el mismo puesto)
-		reservaDTO.setFechaInicio(LocalDateTime.of(2026, 10, 8, 10, 30));
-		reservaDTO.setFechaFin(LocalDateTime.of(2026, 10, 8, 20, 45));
+		reservaDTO.setFechaInicio(LocalDateTime.of(2150, 10, 8, 10, 30));
+		reservaDTO.setFechaFin(LocalDateTime.of(2150, 10, 8, 20, 45));
 		try {
 			gestionReservaService.validarReserva(reservaDTO);
 			fail("Se esperaba una excepción GestionException");
@@ -560,8 +560,8 @@ public class GestionReservaServiceTest extends AbstractTest {
 		}
 
 		// Escenario 2: está en el rango de la fecha, cubriendo la fecha de inicio (para el mismo puesto)
-		reservaDTO.setFechaInicio(LocalDateTime.of(2026, 10, 8, 0, 30));
-		reservaDTO.setFechaFin(LocalDateTime.of(2026, 10, 9, 20, 45));
+		reservaDTO.setFechaInicio(LocalDateTime.of(2150, 10, 7, 20, 30));
+		reservaDTO.setFechaFin(LocalDateTime.of(2150, 10, 8, 20, 45));
 		try {
 			gestionReservaService.validarReserva(reservaDTO);
 			fail("Se esperaba una excepción GestionException");
@@ -570,8 +570,8 @@ public class GestionReservaServiceTest extends AbstractTest {
 		}
 
 		// Escenario 3: está en el rango de la fecha, cubriendo la fecha de fin (para el mismo puesto)
-		reservaDTO.setFechaInicio(LocalDateTime.of(2026, 10, 4, 10, 30));
-		reservaDTO.setFechaFin(LocalDateTime.of(2026, 10, 8, 20, 45));
+		reservaDTO.setFechaInicio(LocalDateTime.of(2150, 10, 8, 10, 30));
+		reservaDTO.setFechaFin(LocalDateTime.of(2150, 10, 9, 20, 45));
 		try {
 			gestionReservaService.validarReserva(reservaDTO);
 			fail("Se esperaba una excepción GestionException");
@@ -583,8 +583,8 @@ public class GestionReservaServiceTest extends AbstractTest {
 		reservaDTO.setIdPuesto(1L); // OJO -> aquí se produce un cambio de puesto
 
 		// Escenario 4: está en el rango de la fecha y la abarca por completo (para DISTINTO puesto)
-		reservaDTO.setFechaInicio(LocalDateTime.of(2026, 10, 8, 10, 30));
-		reservaDTO.setFechaFin(LocalDateTime.of(2026, 10, 8, 20, 45));
+		reservaDTO.setFechaInicio(LocalDateTime.of(2150, 10, 8, 10, 30));
+		reservaDTO.setFechaFin(LocalDateTime.of(2150, 10, 8, 20, 45));
 		try {
 			gestionReservaService.validarReserva(reservaDTO);
 		} catch (GestionException e) {
@@ -592,8 +592,8 @@ public class GestionReservaServiceTest extends AbstractTest {
 		}
 
 		// Escenario 5: está en el rango de la fecha, cubriendo la fecha de inicio (para DISTINTO puesto)
-		reservaDTO.setFechaInicio(LocalDateTime.of(2026, 10, 8, 10, 30));
-		reservaDTO.setFechaFin(LocalDateTime.of(2026, 10, 9, 20, 45));
+		reservaDTO.setFechaInicio(LocalDateTime.of(2150, 10, 7, 20, 30));
+		reservaDTO.setFechaFin(LocalDateTime.of(2150, 10, 8, 20, 45));
 		try {
 			gestionReservaService.validarReserva(reservaDTO);
 		} catch (GestionException e) {
@@ -601,12 +601,83 @@ public class GestionReservaServiceTest extends AbstractTest {
 		}
 
 		// Escenario 6: está en el rango de la fecha, cubriendo la fecha de fin (para DISTINTO puesto)
-		reservaDTO.setFechaInicio(LocalDateTime.of(2026, 10, 4, 10, 30));
-		reservaDTO.setFechaFin(LocalDateTime.of(2026, 10, 8, 20, 45));
+		reservaDTO.setFechaInicio(LocalDateTime.of(2150, 10, 8, 10, 30));
+		reservaDTO.setFechaFin(LocalDateTime.of(2150, 10, 9, 20, 45));
 		try {
 			gestionReservaService.validarReserva(reservaDTO);
 		} catch (GestionException e) {
 			fail("No se esperaba una excepción GestionException");
 		}
+	}
+
+	@Test
+	void validarReservaAntesFechaActualTest() {
+
+		ReservaDTO reservaDTO = new ReservaDTO();
+		reservaDTO.setIdPuesto(1L);
+		reservaDTO.setIdUsuario(1L);
+
+		// Escenario 1: diferentes años
+		reservaDTO.setFechaInicio(LocalDateTime.of(2025, 11, 11, 0, 0));
+		reservaDTO.setFechaFin(LocalDateTime.of(2025, 11, 11, 0, 0));
+		try {
+			gestionReservaService.validarReserva(reservaDTO);
+			fail("Se esperaba una excepción GestionException");
+		} catch (GestionException e) {
+			assertEquals("La fecha de inicio no puede ser inferior a la fecha actual.", e.getMessage());
+		}
+	}
+
+	@Test
+	void validarReservaDiaHoraIgualTest() {
+
+		// Si coincide exactamente el mismo día y hora frente a una reserva realizada,
+		// debería saltar la validación correspondiente
+
+		ReservaDTO reservaDTO = new ReservaDTO();
+		reservaDTO.setIdPuesto(1L);
+		reservaDTO.setIdUsuario(1L);
+
+		reservaDTO.setFechaInicio(LocalDateTime.of(2150, 10, 6, 0, 0));
+		reservaDTO.setFechaFin(LocalDateTime.of(2150, 10, 7, 0, 0));
+		try {
+			gestionReservaService.validarReserva(reservaDTO);
+			fail("Se esperaba una excepción GestionException");
+		} catch (GestionException e) {
+			assertEquals("La reserva que se quiere hacer coincide con otra reserva propia en el sistema.", e.getMessage());
+		}
+	}
+
+	@Test
+	void validarReservaContenidaTest() {
+
+		// Si una reserva está contenida dentro de otra de base de datos (es decir, cuya fecha de inicio/fin esté dentro
+		// de la fecha de inicio/fin de otra reserva propia guardada) debería saltar entonces la validación
+
+		ReservaDTO reservaDTO = new ReservaDTO();
+		reservaDTO.setIdPuesto(1L);
+		reservaDTO.setIdUsuario(1L);
+
+		reservaDTO.setFechaInicio(LocalDateTime.of(2150, 10, 6, 10, 0));
+		reservaDTO.setFechaFin(LocalDateTime.of(2150, 10, 6, 20, 0));
+		try {
+			gestionReservaService.validarReserva(reservaDTO);
+			fail("Se esperaba una excepción GestionException");
+		} catch (GestionException e) {
+			assertEquals("La reserva que se quiere hacer coincide con otra reserva propia en el sistema.", e.getMessage());
+		}
+
+		// Ahora se revisa el caso opuesto, si la fecha de la base de datos está contenida en la fecha que llega como
+		// entrada a la petición
+
+		reservaDTO.setFechaInicio(LocalDateTime.of(2150, 10, 4, 0, 0));
+		reservaDTO.setFechaFin(LocalDateTime.of(2150, 10, 9, 0, 0));
+		try {
+			gestionReservaService.validarReserva(reservaDTO);
+			fail("Se esperaba una excepción GestionException");
+		} catch (GestionException e) {
+			assertEquals("La reserva que se quiere hacer coincide con otra reserva propia en el sistema.", e.getMessage());
+		}
+
 	}
 }

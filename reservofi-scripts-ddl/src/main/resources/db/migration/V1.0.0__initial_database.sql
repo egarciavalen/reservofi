@@ -1,3 +1,5 @@
+-- SCRIPT
+
 -- Tabla rol
 create sequence rol_seq start with 1 increment by 1;
 create table rol (
@@ -48,7 +50,6 @@ create table usuario_rol (
 create index idx_usuario_rol_usuario on usuario_rol(id_usuario);
 create index idx_usuario_rol_rol on usuario_rol(id_rol);
 
-
 -- Tabla sala
 create sequence sala_seq start with 1 increment by 1;
 create table sala (
@@ -66,7 +67,6 @@ create table sala (
 -- Index
 create index idx_sala_nombre on sala(nombre);
 
-
 -- Tabla puesto
 create sequence puesto_seq start with 1 increment by 1;
 create table puesto (
@@ -75,14 +75,13 @@ create table puesto (
 	nombre varchar(100) not null,
 	coordenada_x numeric(8,2) not null,
 	coordenada_y numeric (8,2) not null,
-	ancho numeric (8,2) not null,
+	ancho numeric(8,2) not null,
 	alto numeric (8,2) not null,
 	creacion_usuario varchar(100) not null,
 	creacion_fecha timestamp not null,
 	actualizacion_usuario varchar(100) null,
 	actualizacion_fecha timestamp null,
 	constraint pk_puesto primary key (id),
-	constraint uq_puesto_nombre unique (nombre),
 	constraint fk_puesto_sala foreign key(id_sala) references sala(id)
 );
 create index idx_puesto_nombre on puesto(nombre);
@@ -91,7 +90,7 @@ create index idx_puesto_sala on puesto(id_sala);
 -- Tabla reserva
 create sequence reserva_seq start with 1 increment by 1;
 create table reserva (
-	id bigint default nextval('puesto_seq'),
+	id bigint default nextval('reserva_seq'),
 	id_usuario bigint not null,
 	id_puesto bigint not null,
 	fecha_inicio timestamp not null,
@@ -102,8 +101,9 @@ create table reserva (
 	actualizacion_fecha timestamp null,
 	constraint pk_reserva primary key (id),
 	constraint fk_reserva_usuario foreign key(id_usuario) references usuario(id),
-	constraint fk_reserva_puesto foreign key(id_puesto) references puesto(id)
-
+	constraint fk_reserva_puesto foreign key(id_puesto) references puesto(id),
+	constraint uq_reserva_puesto_fechas unique (id_puesto, fecha_inicio, fecha_fin)
 );
+
 create index idx_reserva_fecha_inicio on reserva(fecha_inicio);
 create index idx_reserva_fecha_fin on reserva(fecha_fin);
