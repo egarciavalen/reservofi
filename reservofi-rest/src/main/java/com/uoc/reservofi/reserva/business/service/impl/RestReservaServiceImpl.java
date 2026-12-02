@@ -39,12 +39,6 @@ public class RestReservaServiceImpl extends AbstractRestEntidadServiceImpl<RestR
 	}
 
 	@Override
-	public List<RestReservaConsultaDTO> findAll() {
-		List<ReservaDTO> dtoList = gestionReservaService.findAll();
-		return restReservaMapper.DTOArestDTOList(dtoList);
-	}
-
-	@Override
 	public List<RestReservaConsultaDTO> findReservaVigenteByUsuarioId(Long idUsuario) {
 		List<ReservaDTO> dtoList = gestionReservaService.findReservaVigenteByUsuarioId(idUsuario);
 		return restReservaMapper.DTOArestDTOList(dtoList);

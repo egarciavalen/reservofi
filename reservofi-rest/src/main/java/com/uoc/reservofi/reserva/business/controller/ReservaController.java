@@ -37,13 +37,6 @@ public class ReservaController {
 	}
 
 	@PreAuthorize("hasAuthority('Administrador')")
-	@GetMapping("/reserva")
-	@ResponseStatus(HttpStatus.OK)
-	List<RestReservaConsultaDTO> findAll() {
-		return restReservaService.findAll();
-	}
-
-	@PreAuthorize("hasAuthority('Administrador')")
 	@GetMapping("/reserva/vigente")
 	@ResponseStatus(HttpStatus.OK)
 	List<RestReservaConsultaDTO> findAllReservaVigente() {

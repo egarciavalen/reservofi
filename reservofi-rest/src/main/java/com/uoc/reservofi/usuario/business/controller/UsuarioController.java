@@ -4,7 +4,6 @@ import com.uoc.reservofi.base.business.exception.RestException;
 import com.uoc.reservofi.usuario.business.dto.RestUsuarioConsultaDTO;
 import com.uoc.reservofi.usuario.business.dto.RestUsuarioGuardadoDTO;
 import com.uoc.reservofi.usuario.business.service.RestUsuarioService;
-import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -16,7 +15,6 @@ import java.util.List;
 @RestController
 @RequestMapping("/api")
 @RequiredArgsConstructor
-@SecurityRequirement(name = "bearerAuth")
 public class UsuarioController {
 
 	private final RestUsuarioService restUsuarioService;
@@ -50,13 +48,6 @@ public class UsuarioController {
 			return new ArrayList<>();
 		}
 		return restUsuarioDTOList;
-	}
-
-	@PreAuthorize("hasAuthority('Administrador')")
-	@DeleteMapping("/usuario/{id}")
-	@ResponseStatus(HttpStatus.NO_CONTENT)
-	void deleteById(@PathVariable Long id) {
-		restUsuarioService.deleteById(id);
 	}
 
 	@PreAuthorize("hasAuthority('Administrador')")

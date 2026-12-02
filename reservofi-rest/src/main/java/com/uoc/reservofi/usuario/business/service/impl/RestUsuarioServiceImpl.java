@@ -29,11 +29,6 @@ public class RestUsuarioServiceImpl extends AbstractRestEntidadServiceImpl<RestU
 	}
 
 	@Override
-	public void deleteById(Long id) {
-		gestionUsuarioService.deleteById(id);
-	}
-
-	@Override
 	public RestUsuarioConsultaDTO findById(Long id) {
 		UsuarioDTO dto = gestionUsuarioService.findById(id);
 		return restUsuarioMapper.DTOArestDTO(dto);

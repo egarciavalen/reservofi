@@ -24,7 +24,8 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.*;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -133,20 +134,6 @@ public class UsuarioControllerTest {
 		assertEquals(updateDTO.getCorreoCorporativo(), capturedDTO.getCorreoCorporativo());
 		assertEquals(updateDTO.getContrasenia(), capturedDTO.getContrasenia());
 		assertEquals(updateDTO.getActivo(), capturedDTO.getActivo());
-	}
-
-	@Test
-	void deleteByIdTest() throws Exception {
-		// Parámetro de entrada
-		Long idTest = 1L;
-
-		// El deleteById no va a devolver nada
-		doNothing().when(gestionUsuarioService).deleteById(idTest);
-
-		mockMvc.perform(delete("/api/usuario/{id}", idTest))
-				.andExpect(status().isNoContent());
-
-		verify(gestionUsuarioService).deleteById(1L);
 	}
 
 	@Test
