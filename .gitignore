@@ -31,3 +31,8 @@ build/
 
 ### VS Code ###
 .vscode/
+
+## PROPERTIES
+application.properties
+application-local.properties
+application-prd.properties
