@@ -60,7 +60,7 @@ public class JwtConfiguration {
 		CorsConfiguration configuration = new CorsConfiguration();
 
 		// Puerto frontend (si NO coincide, no se podrá conectar)
-		configuration.setAllowedOrigins(List.of("http://localhost:8000", "https://reservofi.onrender.com/"));
+		configuration.setAllowedOrigins(List.of("http://localhost:8000", "https://egarciavalen.github.io"));
 		// Opciones
 		configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE"));
 		// Headers
