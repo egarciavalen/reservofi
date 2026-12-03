@@ -12,6 +12,7 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import java.io.IOException;
@@ -29,6 +30,9 @@ public class GestionSalaServiceImpl extends AbstractGestionEntidadServiceImpl<Sa
 	private final BaseSalaService baseSalaService;
 	private final SalaMapper salaMapper;
 	private final GestionPuestoService gestionPuestoService;
+
+	@Value("${reservofi.images.routes}")
+	private String reservofiImageRoute;
 
 	@Override
 	public SalaDTO insert(@Valid SalaDTO dto) {
@@ -128,15 +132,14 @@ public class GestionSalaServiceImpl extends AbstractGestionEntidadServiceImpl<Sa
 			}
 
 			// Primero hay que crear el directorio (si no existe), porque de lo contrario dará un AccessDeniedException
-			String rutaDirectorio = "reservofi-lib/resources/images/";
-			Path directorio = Path.of(rutaDirectorio);
+			Path directorio = Path.of(reservofiImageRoute);
 			if (!Files.exists(directorio)) {
 				Files.createDirectories(directorio);
 			}
 
 			// Una vez creado el directorio, se puede proceder a indicar el path del fichero
 			// Uso de UUID.randomUUID() para protegerse en caso de que se suban ficheros con nombres iguales
-			String rutaFichero = rutaDirectorio + UUID.randomUUID() + "_" + dto.getImagen().getOriginalFilename();
+			String rutaFichero = reservofiImageRoute + UUID.randomUUID() + "_" + dto.getImagen().getOriginalFilename();
 			Path fichero = Path.of(rutaFichero);
 
 			// Se escriben los bytes del fichero en la ruta destino

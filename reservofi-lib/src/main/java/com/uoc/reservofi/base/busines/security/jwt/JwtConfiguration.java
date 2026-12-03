@@ -1,6 +1,7 @@
 package com.uoc.reservofi.base.busines.security.jwt;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationProvider;
@@ -30,6 +31,8 @@ public class JwtConfiguration {
 	private final AuthenticationProvider authenticationProvider;
 	private final JwtAuthenticationFilter jwtAuthenticationFilter;
 
+	@Value("${reservofi.images.routes}")
+	private String reservofiImageRoute;
 
 	@Bean
 	public SecurityFilterChain securityFilterChain(HttpSecurity http) {
@@ -39,7 +42,7 @@ public class JwtConfiguration {
 		http.csrf(AbstractHttpConfigurer::disable)
 				.cors(Customizer.withDefaults()) // Acepta el bean corsConfigurationSource
 				.authorizeHttpRequests(auth -> auth
-						.requestMatchers("/api/auth/**", "/swagger-ui/**", "/v3/api-docs/**", "/reservofi-lib/resources/images/**").permitAll() // Endpoints públicos
+						.requestMatchers("/api/auth/**", "/swagger-ui/**", "/v3/api-docs/**", "/" + reservofiImageRoute + "**").permitAll() // Endpoints públicos
 						.anyRequest().authenticated()) // El resto SI los requiere
 				.sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS)) // Cada petición lleva su token
 				.authenticationProvider(authenticationProvider) // Proveedor de autenticación (UserDetailsService y encoder)
