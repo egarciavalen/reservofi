@@ -16,8 +16,8 @@ FROM eclipse-temurin:25-jre
 # Directorio de trabajo
 WORKDIR /app
 
-# Copiar el ficheor JAR del builder
-COPY --from=builder /app/target/*.jar app.jar
+# Copiar el fichero JAR del builder
+COPY --from=builder /app/reservofi-core/target/*.jar app.jar
 
 # Exponer el puerto
 EXPOSE 3000
