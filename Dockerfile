@@ -8,7 +8,7 @@ WORKDIR /app
 COPY . .
 
 # Construir la aplicación (uso de maven)
-RUN ./mvnw clean package -DskipTests
+RUN chmod +x mvnw && ./mvnw clean package -DskipTests
 
 # Correr la aplicación
 FROM eclipse-temurin:25-jre
