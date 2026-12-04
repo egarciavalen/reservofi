@@ -9,6 +9,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.DisabledException;
+import org.springframework.security.authorization.AuthorizationDeniedException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
@@ -41,6 +42,11 @@ public class RestExceptionHandler {
 	@ExceptionHandler(DisabledException.class)
 	public ResponseEntity<String> disabledException() {
 		return new ResponseEntity<>("El usuario no está dado de alta en el sistema. Por favor, comuníquelo a un administrador.", HttpStatus.FORBIDDEN);
+	}
+
+	@ExceptionHandler(AuthorizationDeniedException.class)
+	public ResponseEntity<String> authorizationDeniedException(AuthorizationDeniedException e) {
+		return new ResponseEntity<>("El usuario no dispone de permisos necesarios para realizar la operación solicitada.", HttpStatus.FORBIDDEN);
 	}
 
 	@ExceptionHandler(Exception.class)
