@@ -18,6 +18,7 @@ public interface RestUsuarioMapper {
 	@Mapping(source = "correoCorporativo", target = "correoCorporativo")
 	@Mapping(source = "contrasenia", target = "contrasenia")
 	@Mapping(source = "activo", target = "activo")
+	@Mapping(source = "roles", target = "roles", qualifiedByName = "restRolDTOArolDTOList")
 	UsuarioDTO restDTOADTO(RestUsuarioGuardadoDTO restDTO);
 
 	@Named("DTOArestDTO")

@@ -7,6 +7,8 @@ import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.util.List;
+
 @Getter
 @Setter
 public class RestUsuarioGuardadoDTO extends RestEntidadGuardadoDTO {
@@ -32,4 +34,7 @@ public class RestUsuarioGuardadoDTO extends RestEntidadGuardadoDTO {
 
 	@NotNull(message = "usuario.activo.obligatorio")
 	private Boolean activo;
+
+	// Los roles asignados al usuario que guardar
+	private List<RestUsuarioRolDTO> roles;
 }

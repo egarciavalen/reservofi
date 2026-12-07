@@ -61,12 +61,12 @@ public class UsuarioControllerTest {
 		gestionRoles.add(gestionRol2);
 
 		// Roles rol DTO
-		List<RestUsuarioConsultaRolDTO> restRoles = new ArrayList<>();
-		RestUsuarioConsultaRolDTO restRol1 = new RestUsuarioConsultaRolDTO();
+		List<RestUsuarioRolDTO> restRoles = new ArrayList<>();
+		RestUsuarioRolDTO restRol1 = new RestUsuarioRolDTO();
 		restRol1.setId(1L);
 		restRol1.setNombre("Empleado");
 
-		RestUsuarioConsultaRolDTO restRol2 = new RestUsuarioConsultaRolDTO();
+		RestUsuarioRolDTO restRol2 = new RestUsuarioRolDTO();
 		restRol2.setId(2L);
 		restRol2.setNombre("Administrador");
 
@@ -154,12 +154,12 @@ public class UsuarioControllerTest {
 		gestionRoles.add(gestionRol2);
 
 		// Roles rol DTO
-		List<RestUsuarioConsultaRolDTO> restRoles = new ArrayList<>();
-		RestUsuarioConsultaRolDTO restRol1 = new RestUsuarioConsultaRolDTO();
+		List<RestUsuarioRolDTO> restRoles = new ArrayList<>();
+		RestUsuarioRolDTO restRol1 = new RestUsuarioRolDTO();
 		restRol1.setId(1L);
 		restRol1.setNombre("Empleado");
 
-		RestUsuarioConsultaRolDTO restRol2 = new RestUsuarioConsultaRolDTO();
+		RestUsuarioRolDTO restRol2 = new RestUsuarioRolDTO();
 		restRol2.setId(2L);
 		restRol2.setNombre("Administrador");
 
@@ -232,12 +232,12 @@ public class UsuarioControllerTest {
 		gestionRoles.add(gestionRol2);
 
 		// Roles rol DTO
-		List<RestUsuarioConsultaRolDTO> restRoles = new ArrayList<>();
-		RestUsuarioConsultaRolDTO restRol1 = new RestUsuarioConsultaRolDTO();
+		List<RestUsuarioRolDTO> restRoles = new ArrayList<>();
+		RestUsuarioRolDTO restRol1 = new RestUsuarioRolDTO();
 		restRol1.setId(1L);
 		restRol1.setNombre("Empleado");
 
-		RestUsuarioConsultaRolDTO restRol2 = new RestUsuarioConsultaRolDTO();
+		RestUsuarioRolDTO restRol2 = new RestUsuarioRolDTO();
 		restRol2.setId(2L);
 		restRol2.setNombre("Administrador");
 
@@ -320,12 +320,12 @@ public class UsuarioControllerTest {
 		gestionRoles.add(gestionRol2);
 
 		// Roles rol DTO
-		List<RestUsuarioConsultaRolDTO> restRoles = new ArrayList<>();
-		RestUsuarioConsultaRolDTO restRol1 = new RestUsuarioConsultaRolDTO();
+		List<RestUsuarioRolDTO> restRoles = new ArrayList<>();
+		RestUsuarioRolDTO restRol1 = new RestUsuarioRolDTO();
 		restRol1.setId(1L);
 		restRol1.setNombre("Empleado");
 
-		RestUsuarioConsultaRolDTO restRol2 = new RestUsuarioConsultaRolDTO();
+		RestUsuarioRolDTO restRol2 = new RestUsuarioRolDTO();
 		restRol2.setId(2L);
 		restRol2.setNombre("Administrador");
 
@@ -379,8 +379,8 @@ public class UsuarioControllerTest {
 		gestionRoles.add(gestionRol1);
 
 		// Roles rol DTO
-		List<RestUsuarioConsultaRolDTO> restRoles = new ArrayList<>();
-		RestUsuarioConsultaRolDTO restRol1 = new RestUsuarioConsultaRolDTO();
+		List<RestUsuarioRolDTO> restRoles = new ArrayList<>();
+		RestUsuarioRolDTO restRol1 = new RestUsuarioRolDTO();
 		restRol1.setId(1L);
 		restRol1.setNombre("Empleado");
 

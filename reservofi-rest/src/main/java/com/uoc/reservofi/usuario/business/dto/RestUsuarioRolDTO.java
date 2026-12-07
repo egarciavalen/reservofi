@@ -6,7 +6,7 @@ import lombok.Setter;
 
 @Getter
 @Setter
-public class RestUsuarioConsultaRolDTO extends RestEntidadConsultaDTO {
+public class RestUsuarioRolDTO extends RestEntidadConsultaDTO {
 
 	private String nombre;
 }
