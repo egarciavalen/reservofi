@@ -102,9 +102,9 @@ public class SalaControllerTest {
 		long idSala = 1L;
 
 		// DTO de entrada
-		RestSalaGuardadoDTO restInsertDTO = new RestSalaGuardadoDTO();
-		restInsertDTO.setNombre("Sala prueba");
-		restInsertDTO.setImagen(mockFile);
+		RestSalaGuardadoDTO restUpdateDTO = new RestSalaGuardadoDTO();
+		restUpdateDTO.setNombre("Sala prueba");
+		restUpdateDTO.setImagen(mockFile);
 
 		// DTO que se espera obtener al final
 		RestSalaConsultaDTO restReturnDTO = new RestSalaConsultaDTO();
@@ -113,10 +113,10 @@ public class SalaControllerTest {
 		restReturnDTO.setRutaImagen("src/main/resources/static/images/img.png");
 
 		// DTO con el que se invoca al servicio de gestión
-		SalaDTO insertDTO = new SalaDTO();
-		insertDTO.setId(1L);
-		insertDTO.setNombre("Sala prueba");
-		insertDTO.setImagen(mockFile);
+		SalaDTO updateDTO = new SalaDTO();
+		updateDTO.setId(1L);
+		updateDTO.setNombre("Sala prueba");
+		updateDTO.setImagen(mockFile);
 
 		// DTO que devuelve el servicio de gestión
 		SalaDTO mockReturnDTO = new SalaDTO();
@@ -127,10 +127,9 @@ public class SalaControllerTest {
 		// Mock del servicio de gestión
 		when(gestionSalaService.update(any(SalaDTO.class))).thenReturn(mockReturnDTO);
 
-
 		// Llamada a realizar
 		// Al incluir un fichero se usa multipart + param + file
-		mockMvc.perform(multipart(HttpMethod.PUT, "/api/sala/" + idSala).param("nombre", restInsertDTO.getNombre()).file(mockFile))
+		mockMvc.perform(multipart(HttpMethod.PUT, "/api/sala/" + idSala).param("nombre", restUpdateDTO.getNombre()).file(mockFile))
 				.andExpect(status().isOk()).andExpect(content().json(objectMapper.writeValueAsString(restReturnDTO), JsonCompareMode.STRICT));
 
 		// Se verifica que se haya llamado al servicio de gestión 1 vez
@@ -138,9 +137,9 @@ public class SalaControllerTest {
 
 		// Se verifica que lo que se manda al servicio de gestión coincide con lo esperado
 		SalaDTO capturedDTO = salaCaptor.getValue();
-		assertEquals(insertDTO.getId(), capturedDTO.getId());
-		assertEquals(insertDTO.getNombre(), capturedDTO.getNombre());
-		assertEquals(insertDTO.getImagen(), capturedDTO.getImagen());
+		assertEquals(updateDTO.getId(), capturedDTO.getId());
+		assertEquals(updateDTO.getNombre(), capturedDTO.getNombre());
+		assertEquals(updateDTO.getImagen(), capturedDTO.getImagen());
 		assertNull(capturedDTO.getRutaImagen()); // NO se le pasa la ruta de la imagen desde el rest
 	}
 

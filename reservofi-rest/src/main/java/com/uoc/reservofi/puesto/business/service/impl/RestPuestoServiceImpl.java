@@ -28,6 +28,15 @@ public class RestPuestoServiceImpl extends AbstractRestEntidadServiceImpl<RestPu
 	}
 
 	@Override
+	public RestPuestoConsultaDTO update(Long idPuesto, RestPuestoGuardadoDTO restDTO) {
+		// Se guarda el ID en el DTO para trasladarlo en el mapper
+		restDTO.setId(idPuesto);
+		PuestoDTO dto = restPuestoMapper.restDTOADTO(restDTO);
+		dto = gestionPuestoService.update(dto);
+		return restPuestoMapper.DTOArestDTO(dto);
+	}
+
+	@Override
 	public void deleteById(Long id) {
 		gestionPuestoService.deleteById(id);
 	}

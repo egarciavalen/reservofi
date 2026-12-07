@@ -119,6 +119,80 @@ public class PuestoControllerTest {
 	}
 
 	@Test
+	void updateTest() throws Exception {
+
+		long idPuesto = 1L;
+
+		// DTO de entrada (es necesario indicar todos los campos)
+		RestPuestoGuardadoDTO restUpdateDTO = new RestPuestoGuardadoDTO();
+		restUpdateDTO.setNombre("Puesto prueba");
+		restUpdateDTO.setCoordenadaX(BigDecimal.valueOf(11.14));
+		restUpdateDTO.setCoordenadaY(BigDecimal.valueOf(22.25));
+		restUpdateDTO.setAncho(BigDecimal.valueOf(33.36));
+		restUpdateDTO.setAlto(BigDecimal.valueOf(44.47));
+		restUpdateDTO.setIdSala(1L);
+
+		// DTO que se espera obtener al final
+		RestPuestoConsultaDTO restReturnDTO = new RestPuestoConsultaDTO();
+		restReturnDTO.setId(1L);
+		restReturnDTO.setNombre("Puesto prueba");
+		restReturnDTO.setCoordenadaX(BigDecimal.valueOf(11.14));
+		restReturnDTO.setCoordenadaY(BigDecimal.valueOf(22.25));
+		restReturnDTO.setAncho(BigDecimal.valueOf(33.36));
+		restReturnDTO.setAlto(BigDecimal.valueOf(44.47));
+		restReturnDTO.setIdSala(1L);
+		restReturnDTO.setNombreSala("Sala 1");
+		restReturnDTO.setRutaImagen("src/main/resources/static/images/img1.png");
+		restReturnDTO.setReservaConsultaDTOList(new ArrayList<>()); // Lista vacía
+
+		// DTO con el que se invoca al servicio de gestión
+		PuestoDTO updateDTO = new PuestoDTO();
+		updateDTO.setNombre("Puesto prueba");
+		updateDTO.setId(idPuesto);
+		updateDTO.setCoordenadaX(BigDecimal.valueOf(11.14));
+		updateDTO.setCoordenadaY(BigDecimal.valueOf(22.25));
+		updateDTO.setAncho(BigDecimal.valueOf(33.36));
+		updateDTO.setAlto(BigDecimal.valueOf(44.47));
+		updateDTO.setIdSala(1L);
+
+		// DTO que devuelve el servicio de gestión
+		PuestoDTO mockReturnDTO = new PuestoDTO();
+		mockReturnDTO.setId(idPuesto);
+		mockReturnDTO.setNombre("Puesto prueba");
+		mockReturnDTO.setCoordenadaX(BigDecimal.valueOf(11.14));
+		mockReturnDTO.setCoordenadaY(BigDecimal.valueOf(22.25));
+		mockReturnDTO.setAncho(BigDecimal.valueOf(33.36));
+		mockReturnDTO.setAlto(BigDecimal.valueOf(44.47));
+		mockReturnDTO.setIdSala(1L);
+		mockReturnDTO.setNombreSala("Sala 1");
+		mockReturnDTO.setRutaImagen("src/main/resources/static/images/img1.png");
+		mockReturnDTO.setReservaVigenteDTOList(new ArrayList<>()); // Lista vacía
+
+		// Mock del servicio de gestión
+		when(gestionPuestoService.update(any(PuestoDTO.class))).thenReturn(mockReturnDTO);
+
+		// Llamada a realizar
+		mockMvc.perform(put("/api/puesto/" + idPuesto).contentType(MediaType.APPLICATION_JSON).content(objectMapper.writeValueAsString(restUpdateDTO)))
+				.andExpect(status().isOk()).andExpect(content().json(objectMapper.writeValueAsString(restReturnDTO), JsonCompareMode.STRICT));
+
+		// Se verifica que se haya llamado al servicio de gestión 1 vez
+		verify(gestionPuestoService).update(puestoCaptor.capture());
+
+		// Se verifica que lo que se manda al servicio de gestión coincide con lo esperado
+		PuestoDTO capturedDTO = puestoCaptor.getValue();
+		assertEquals(updateDTO.getId(), capturedDTO.getId());
+		assertEquals(updateDTO.getNombre(), capturedDTO.getNombre());
+		assertEquals(updateDTO.getCoordenadaX(), capturedDTO.getCoordenadaX());
+		assertEquals(updateDTO.getCoordenadaY(), capturedDTO.getCoordenadaY());
+		assertEquals(updateDTO.getAncho(), capturedDTO.getAncho());
+		assertEquals(updateDTO.getAlto(), capturedDTO.getAlto());
+		assertEquals(updateDTO.getIdSala(), capturedDTO.getIdSala());
+		assertNull(capturedDTO.getNombreSala());
+		assertNull(capturedDTO.getRutaImagen());
+		assertNull(capturedDTO.getReservaVigenteDTOList());
+	}
+
+	@Test
 	void deleteByIdTest() throws Exception {
 		// Parámetro de entrada
 		Long idTest = 1L;

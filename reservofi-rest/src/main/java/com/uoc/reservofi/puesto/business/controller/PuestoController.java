@@ -25,6 +25,15 @@ public class PuestoController {
 		return restPuestoService.insert(restDTO);
 	}
 
+
+	@PreAuthorize("hasAuthority('Administrador')")
+	@PutMapping(path = "/puesto/{id}")
+	@ResponseStatus(HttpStatus.OK)
+	RestPuestoConsultaDTO update(@PathVariable Long id, @RequestBody RestPuestoGuardadoDTO restDTO) {
+		return restPuestoService.update(id, restDTO);
+	}
+
+
 	@PreAuthorize("hasAuthority('Empleado')")
 	@GetMapping("/puesto/{id}")
 	@ResponseStatus(HttpStatus.OK)
