@@ -3,11 +3,12 @@ package com.uoc.reservofi.puesto.business.mapper;
 import com.uoc.reservofi.puesto.business.dto.PuestoDTO;
 import com.uoc.reservofi.puesto.business.dto.RestPuestoConsultaDTO;
 import com.uoc.reservofi.puesto.business.dto.RestPuestoGuardadoDTO;
+import com.uoc.reservofi.reserva.business.mapper.RestReservaMapper;
 import org.mapstruct.*;
 
 import java.util.List;
 
-@Mapper(componentModel = "spring") // componentModel para inyección de dependencias
+@Mapper(componentModel = "spring", uses = RestReservaMapper.class) // componentModel para inyección de dependencias
 public interface RestPuestoMapper {
 
 	@Named("restDTOADTO")
@@ -32,6 +33,7 @@ public interface RestPuestoMapper {
 	@Mapping(source = "idSala", target = "idSala")
 	@Mapping(source = "nombreSala", target = "nombreSala")
 	@Mapping(source = "rutaImagen", target = "rutaImagen")
+	@Mapping(source = "reservaVigenteDTOList", target = "reservaConsultaDTOList", qualifiedByName = "reservaDTOArestDTOList")
 	RestPuestoConsultaDTO DTOArestDTO(PuestoDTO dto);
 
 	@IterableMapping(qualifiedByName = "DTOArestDTO")

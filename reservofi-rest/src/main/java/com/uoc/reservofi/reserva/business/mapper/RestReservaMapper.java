@@ -30,8 +30,10 @@ public interface RestReservaMapper {
 	@Mapping(source = "nombreSala", target = "nombreSala")
 	@Mapping(source = "nombrePuesto", target = "nombrePuesto")
 	@Mapping(source = "rutaImagen", target = "rutaImagen")
+	@Mapping(source = "reservaActiva", target = "reservaActiva")
 	RestReservaConsultaDTO DTOArestDTO(ReservaDTO dto);
 
+	@Named("reservaDTOArestDTOList")
 	@IterableMapping(qualifiedByName = "DTOArestDTO")
 	List<RestReservaConsultaDTO> DTOArestDTOList(List<ReservaDTO> entidadList);
 

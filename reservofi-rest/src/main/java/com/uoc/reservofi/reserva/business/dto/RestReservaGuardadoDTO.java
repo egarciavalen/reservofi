@@ -24,7 +24,4 @@ public class RestReservaGuardadoDTO extends RestEntidadGuardadoDTO {
 	@NotNull(message = "reserva.fechaFin.obligatorio")
 	private LocalDateTime fechaFin;
 
-	// Campos adicionales para mostrar en la lista
-
-
 }

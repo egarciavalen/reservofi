@@ -18,5 +18,5 @@ public class RestReservaConsultaDTO extends RestEntidadConsultaDTO {
 	private String nombrePuesto;
 	private String nombreSala;
 	private String rutaImagen;
-
+	private Boolean reservaActiva;
 }

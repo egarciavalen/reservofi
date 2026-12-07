@@ -8,6 +8,9 @@ import com.uoc.reservofi.puesto.business.dto.RestPuestoGuardadoDTO;
 import com.uoc.reservofi.puesto.business.mapper.RestPuestoMapperImpl;
 import com.uoc.reservofi.puesto.business.service.GestionPuestoService;
 import com.uoc.reservofi.puesto.business.service.impl.RestPuestoServiceImpl;
+import com.uoc.reservofi.reserva.business.dto.ReservaDTO;
+import com.uoc.reservofi.reserva.business.dto.RestReservaConsultaDTO;
+import com.uoc.reservofi.reserva.business.mapper.RestReservaMapperImpl;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 import org.mockito.Captor;
@@ -33,7 +36,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @WebMvcTest()
-@ContextConfiguration(classes = {PuestoController.class, RestPuestoMapperImpl.class, RestPuestoServiceImpl.class, RestExceptionHandler.class})
+@ContextConfiguration(classes = {PuestoController.class, RestPuestoMapperImpl.class, RestReservaMapperImpl.class, RestPuestoServiceImpl.class, RestExceptionHandler.class})
 public class PuestoControllerTest {
 
 	@Captor
@@ -67,6 +70,7 @@ public class PuestoControllerTest {
 		restReturnDTO.setIdSala(1L);
 		restReturnDTO.setNombreSala("Sala 1");
 		restReturnDTO.setRutaImagen("src/main/resources/static/images/img1.png");
+		restReturnDTO.setReservaConsultaDTOList(new ArrayList<>()); // Lista vacía
 
 		// DTO con el que se invoca al servicio de gestión
 		PuestoDTO insertDTO = new PuestoDTO();
@@ -88,6 +92,7 @@ public class PuestoControllerTest {
 		mockReturnDTO.setIdSala(1L);
 		mockReturnDTO.setNombreSala("Sala 1");
 		mockReturnDTO.setRutaImagen("src/main/resources/static/images/img1.png");
+		mockReturnDTO.setReservaVigenteDTOList(new ArrayList<>()); // Lista vacía
 
 		// Mock del servicio de gestión
 		when(gestionPuestoService.insert(any(PuestoDTO.class))).thenReturn(mockReturnDTO);
@@ -110,6 +115,7 @@ public class PuestoControllerTest {
 		assertEquals(insertDTO.getIdSala(), capturedDTO.getIdSala());
 		assertNull(capturedDTO.getNombreSala());
 		assertNull(capturedDTO.getRutaImagen());
+		assertNull(capturedDTO.getReservaVigenteDTOList());
 	}
 
 	@Test
@@ -143,6 +149,13 @@ public class PuestoControllerTest {
 		mockReturnDTO.setNombreSala("Sala 1");
 		mockReturnDTO.setRutaImagen("src/main/resources/static/images/img1.png");
 
+		// Se incluye 1 reserva asociada
+		ReservaDTO mockReservaDTO = new ReservaDTO();
+		mockReservaDTO.setId(1L);
+		mockReservaDTO.setIdPuesto(1L);
+		mockReturnDTO.setReservaVigenteDTOList(List.of(mockReservaDTO));
+
+
 		// DTO que se espera obtener al final
 		RestPuestoConsultaDTO restReturnDTO = new RestPuestoConsultaDTO();
 		restReturnDTO.setId(1L);
@@ -154,6 +167,12 @@ public class PuestoControllerTest {
 		restReturnDTO.setIdSala(1L);
 		restReturnDTO.setNombreSala("Sala 1");
 		restReturnDTO.setRutaImagen("src/main/resources/static/images/img1.png");
+
+		// Se incluye 1 reserva asociada
+		RestReservaConsultaDTO restReservaConsultaDTO = new RestReservaConsultaDTO();
+		restReservaConsultaDTO.setId(1L);
+		restReservaConsultaDTO.setIdPuesto(1L);
+		restReturnDTO.setReservaConsultaDTOList(List.of(restReservaConsultaDTO));
 
 		// Mock del servicio de gestión
 		when(gestionPuestoService.findById(idTest)).thenReturn(mockReturnDTO);
@@ -192,6 +211,7 @@ public class PuestoControllerTest {
 		mockReturnDTO1.setIdSala(1L);
 		mockReturnDTO1.setNombreSala("Sala 1");
 		mockReturnDTO1.setRutaImagen("src/main/resources/static/images/img1.png");
+		mockReturnDTO1.setReservaVigenteDTOList(new ArrayList<>()); // No tiene reservas asociadas
 
 		PuestoDTO mockReturnDTO2 = new PuestoDTO();
 		mockReturnDTO2.setId(2L);
@@ -203,6 +223,18 @@ public class PuestoControllerTest {
 		mockReturnDTO2.setIdSala(2L);
 		mockReturnDTO2.setNombreSala("Sala 2");
 		mockReturnDTO2.setRutaImagen("src/main/resources/static/images/img2.png");
+
+		// Se incluyen 2 reserva asociada
+		ReservaDTO mockReservaDTO1 = new ReservaDTO();
+		mockReservaDTO1.setId(1L);
+		mockReservaDTO1.setIdPuesto(1L);
+
+		ReservaDTO mockReservaDTO2 = new ReservaDTO();
+		mockReservaDTO2.setId(2L);
+		mockReservaDTO2.setIdPuesto(1L);
+
+		mockReturnDTO2.setReservaVigenteDTOList(List.of(mockReservaDTO1, mockReservaDTO2));
+
 
 		List<PuestoDTO> mockReturnDTOList = new ArrayList<>();
 		mockReturnDTOList.add(mockReturnDTO1);
@@ -219,6 +251,7 @@ public class PuestoControllerTest {
 		restReturnDTO1.setIdSala(1L);
 		restReturnDTO1.setNombreSala("Sala 1");
 		restReturnDTO1.setRutaImagen("src/main/resources/static/images/img1.png");
+		restReturnDTO1.setReservaConsultaDTOList(new ArrayList<>()); // No tiene reservas asociadas
 
 		RestPuestoConsultaDTO restReturnDTO2 = new RestPuestoConsultaDTO();
 		restReturnDTO2.setId(2L);
@@ -230,6 +263,18 @@ public class PuestoControllerTest {
 		restReturnDTO2.setIdSala(2L);
 		restReturnDTO2.setNombreSala("Sala 2");
 		restReturnDTO2.setRutaImagen("src/main/resources/static/images/img2.png");
+
+		// Se incluyen 2 reservas asociadas
+		RestReservaConsultaDTO restReservaConsultaDTO1 = new RestReservaConsultaDTO();
+		restReservaConsultaDTO1.setId(1L);
+		restReservaConsultaDTO1.setIdPuesto(1L);
+
+		RestReservaConsultaDTO restReservaConsultaDTO2 = new RestReservaConsultaDTO();
+		restReservaConsultaDTO2.setId(2L);
+		restReservaConsultaDTO2.setIdPuesto(1L);
+
+		restReturnDTO2.setReservaConsultaDTOList(List.of(restReservaConsultaDTO1, restReservaConsultaDTO2));
+
 
 		List<RestPuestoConsultaDTO> restReturnDTOList = new ArrayList<>();
 		restReturnDTOList.add(restReturnDTO1);
