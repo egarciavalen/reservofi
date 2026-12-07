@@ -29,4 +29,7 @@ public class ReservaDTO extends GestionEntidadDTO {
 	private String nombrePuesto;
 	private String rutaImagen;
 
+	// Campo adicional que determina si la reserva está activa a día de hoy
+	private Boolean reservaActiva;
+
 }
