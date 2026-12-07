@@ -41,6 +41,8 @@ public class GestionPuestoServiceTest extends AbstractTest {
 		assertEquals(1L, insertado.getIdSala());
 		assertEquals("Sala 1", insertado.getNombreSala());
 		assertEquals("src/main/resources/static/images/img1.png", insertado.getRutaImagen());
+		// Puesto que se acaba de insertar -> no tiene reservas vigentes asociadas
+		assertEquals(0, insertado.getReservaVigenteDTOList().size());
 	}
 
 	@Test
@@ -275,6 +277,8 @@ public class GestionPuestoServiceTest extends AbstractTest {
 		assertEquals(1L, actualizado.getIdSala());
 		assertEquals("Sala 1", actualizado.getNombreSala());
 		assertEquals("src/main/resources/static/images/img1.png", actualizado.getRutaImagen());
+		assertEquals(1, actualizado.getReservaVigenteDTOList().size()); // Puesto con ID 1 tiene 1 reserva vigente
+		assertEquals(2, actualizado.getReservaVigenteDTOList().getFirst().getId());
 	}
 
 	@Test
@@ -311,6 +315,8 @@ public class GestionPuestoServiceTest extends AbstractTest {
 		assertEquals(1L, puestoDTO.getIdSala());
 		assertEquals("Sala 1", puestoDTO.getNombreSala());
 		assertEquals("src/main/resources/static/images/img1.png", puestoDTO.getRutaImagen());
+		assertEquals(1, puestoDTO.getReservaVigenteDTOList().size()); // Puesto con ID 1 tiene 1 reserva vigente
+		assertEquals(2, puestoDTO.getReservaVigenteDTOList().getFirst().getId());
 	}
 
 	@Test
@@ -329,6 +335,8 @@ public class GestionPuestoServiceTest extends AbstractTest {
 		assertEquals(1L, puestoDTO1.getIdSala());
 		assertEquals("Sala 1", puestoDTO1.getNombreSala());
 		assertEquals("src/main/resources/static/images/img1.png", puestoDTO1.getRutaImagen());
+		assertEquals(1, puestoDTO1.getReservaVigenteDTOList().size()); // Puesto con ID 1 tiene 1 reserva vigente
+		assertEquals(2, puestoDTO1.getReservaVigenteDTOList().getFirst().getId());
 
 		PuestoDTO puestoDTO2 = puestosDTO.get(1);
 		assertEquals(2, puestoDTO2.getId());
@@ -340,6 +348,9 @@ public class GestionPuestoServiceTest extends AbstractTest {
 		assertEquals(2L, puestoDTO2.getIdSala());
 		assertEquals("Sala 2", puestoDTO2.getNombreSala());
 		assertEquals("src/main/resources/static/images/img2.png", puestoDTO2.getRutaImagen());
+		assertEquals(2, puestoDTO2.getReservaVigenteDTOList().size()); // Puesto con ID 2 tiene 2 reservas vigentes
+		assertEquals(3, puestoDTO2.getReservaVigenteDTOList().getFirst().getId());
+		assertEquals(4, puestoDTO2.getReservaVigenteDTOList().get(1).getId());
 
 		PuestoDTO puestoDTO3 = puestosDTO.get(2);
 		assertEquals(3, puestoDTO3.getId());
@@ -351,6 +362,7 @@ public class GestionPuestoServiceTest extends AbstractTest {
 		assertEquals(1L, puestoDTO3.getIdSala());
 		assertEquals("Sala 1", puestoDTO3.getNombreSala());
 		assertEquals("src/main/resources/static/images/img1.png", puestoDTO3.getRutaImagen());
+		assertEquals(0, puestoDTO3.getReservaVigenteDTOList().size()); // Puesto con ID 3 tiene 0 reservas vigentes
 	}
 
 	@Test
@@ -373,6 +385,8 @@ public class GestionPuestoServiceTest extends AbstractTest {
 		assertEquals(1L, puestoDTO1.getIdSala());
 		assertEquals("Sala 1", puestoDTO1.getNombreSala());
 		assertEquals("src/main/resources/static/images/img1.png", puestoDTO1.getRutaImagen());
+		assertEquals(1, puestoDTO1.getReservaVigenteDTOList().size()); // Puesto con ID 1 tiene 1 reserva vigente
+		assertEquals(2, puestoDTO1.getReservaVigenteDTOList().getFirst().getId());
 
 		PuestoDTO puestoDTO2 = puestosDTO.get(1);
 		assertEquals(2, puestoDTO2.getId());
@@ -384,6 +398,9 @@ public class GestionPuestoServiceTest extends AbstractTest {
 		assertEquals(2L, puestoDTO2.getIdSala());
 		assertEquals("Sala 2", puestoDTO2.getNombreSala());
 		assertEquals("src/main/resources/static/images/img2.png", puestoDTO2.getRutaImagen());
+		assertEquals(2, puestoDTO2.getReservaVigenteDTOList().size()); // Puesto con ID 2 tiene 2 reservas vigentes
+		assertEquals(3, puestoDTO2.getReservaVigenteDTOList().getFirst().getId());
+		assertEquals(4, puestoDTO2.getReservaVigenteDTOList().get(1).getId());
 	}
 
 	@Test
@@ -411,6 +428,8 @@ public class GestionPuestoServiceTest extends AbstractTest {
 		assertEquals(1L, puestoDTO1.getIdSala());
 		assertEquals("Sala 1", puestoDTO1.getNombreSala());
 		assertEquals("src/main/resources/static/images/img1.png", puestoDTO1.getRutaImagen());
+		assertEquals(1, puestoDTO1.getReservaVigenteDTOList().size()); // Puesto con ID 1 tiene 1 reserva vigente
+		assertEquals(2, puestoDTO1.getReservaVigenteDTOList().getFirst().getId());
 
 		PuestoDTO puestoDTO2 = puestosDTO.get(1);
 		assertEquals(2, puestoDTO2.getId());
@@ -422,6 +441,9 @@ public class GestionPuestoServiceTest extends AbstractTest {
 		assertEquals(2L, puestoDTO2.getIdSala());
 		assertEquals("Sala 2", puestoDTO2.getNombreSala());
 		assertEquals("src/main/resources/static/images/img2.png", puestoDTO2.getRutaImagen());
+		assertEquals(2, puestoDTO2.getReservaVigenteDTOList().size()); // Puesto con ID 2 tiene 2 reservas vigentes
+		assertEquals(3, puestoDTO2.getReservaVigenteDTOList().getFirst().getId());
+		assertEquals(4, puestoDTO2.getReservaVigenteDTOList().get(1).getId());
 
 		PuestoDTO puestoDTO3 = puestosDTO.get(2);
 		assertEquals(3, puestoDTO3.getId());
@@ -433,6 +455,7 @@ public class GestionPuestoServiceTest extends AbstractTest {
 		assertEquals(1L, puestoDTO3.getIdSala());
 		assertEquals("Sala 1", puestoDTO3.getNombreSala());
 		assertEquals("src/main/resources/static/images/img1.png", puestoDTO3.getRutaImagen());
+		assertEquals(0, puestoDTO3.getReservaVigenteDTOList().size()); // Puesto con ID 3 tiene 0 reservas vigentes
 	}
 
 	@Test
@@ -449,5 +472,8 @@ public class GestionPuestoServiceTest extends AbstractTest {
 		assertEquals(2L, puestoDTO.getIdSala());
 		assertEquals("Sala 2", puestoDTO.getNombreSala());
 		assertEquals("src/main/resources/static/images/img2.png", puestoDTO.getRutaImagen());
+		assertEquals(2, puestoDTO.getReservaVigenteDTOList().size()); // Puesto con ID 2 tiene 2 reservas vigentes
+		assertEquals(3, puestoDTO.getReservaVigenteDTOList().getFirst().getId());
+		assertEquals(4, puestoDTO.getReservaVigenteDTOList().get(1).getId());
 	}
 }

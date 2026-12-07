@@ -1,6 +1,7 @@
 package com.uoc.reservofi.puesto.business.dto;
 
 import com.uoc.reservofi.base.busines.dto.GestionEntidadDTO;
+import com.uoc.reservofi.reserva.business.dto.ReservaDTO;
 import jakarta.validation.constraints.DecimalMax;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
@@ -9,6 +10,7 @@ import lombok.Getter;
 import lombok.Setter;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 @Getter
 @Setter
@@ -40,5 +42,8 @@ public class PuestoDTO extends GestionEntidadDTO {
 	// Campos para mostrar en el listado
 	private String nombreSala;
 	private String rutaImagen;
+
+	// Lista de reservas VIGENTES para el puesto
+	private List<ReservaDTO> reservaVigenteDTOList;
 
 }

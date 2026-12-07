@@ -483,6 +483,25 @@ public class GestionReservaServiceTest extends AbstractTest {
 		assertFalse(reservaDTO2.getReservaActiva());
 	}
 
+	@Test
+	void findReservaVigenteByPuestoIdTest() {
+		List<ReservaDTO> reservasDTO = gestionReservaService.findReservaVigenteByPuestoId(1L);
+		assertNotNull(reservasDTO);
+		assertEquals(1, reservasDTO.size());
+
+		ReservaDTO reservaDTO = reservasDTO.getFirst();
+		assertNotNull(reservaDTO);
+		assertNotNull(reservaDTO.getId());
+		assertEquals(LocalDateTime.of(2150, 10, 6, 0, 0), reservaDTO.getFechaInicio());
+		assertEquals(LocalDateTime.of(2150, 10, 7, 0, 0), reservaDTO.getFechaFin());
+		assertEquals(1L, reservaDTO.getIdPuesto());
+		assertEquals(1L, reservaDTO.getIdUsuario());
+		assertEquals("Puesto 1", reservaDTO.getNombrePuesto());
+		assertEquals("Sala 1", reservaDTO.getNombreSala());
+		assertEquals("src/main/resources/static/images/img1.png", reservaDTO.getRutaImagen());
+		assertFalse(reservaDTO.getReservaActiva());
+	}
+
 	/* VALIDACIONES ASOCIADAS A LAS RESERVAS */
 
 	@Test

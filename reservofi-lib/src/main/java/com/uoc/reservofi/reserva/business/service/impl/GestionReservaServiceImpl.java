@@ -124,6 +124,17 @@ public class GestionReservaServiceImpl extends AbstractGestionEntidadServiceImpl
 	}
 
 	@Override
+	public List<ReservaDTO> findReservaVigenteByPuestoId(Long idPuesto) {
+		List<Reserva> entidadList = baseReservaService.findByPuestoId(idPuesto);
+
+		// Se filtra la lista de reservas obtenidas, excluyendo aquellas que tengan fecha de fin menor al día actual
+		LocalDate fechaActual = LocalDate.now();
+		List<Reserva> entidadListFiltered = entidadList.stream().filter(entidad -> fechaActual.isEqual(entidad.getFechaFin().toLocalDate()) || fechaActual.isBefore(entidad.getFechaFin().toLocalDate())).toList();
+
+		return reservaMapper.entidadADTOList(entidadListFiltered);
+	}
+
+	@Override
 	public List<ReservaDTO> findAllReservaVigente() {
 		List<Reserva> entidadList = baseReservaService.findAll();
 
