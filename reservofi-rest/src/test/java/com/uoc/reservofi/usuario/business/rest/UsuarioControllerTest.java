@@ -83,6 +83,8 @@ public class UsuarioControllerTest {
 		restUpdateDTO.setCorreoCorporativo("prueba@gmail.com");
 		restUpdateDTO.setContrasenia("pass12345");
 		restUpdateDTO.setActivo(true);
+		restUpdateDTO.setContraseniaNueva("pass1234567");
+		restUpdateDTO.setContraseniaNuevaRepetida("pass1234567");
 
 		// DTO que se espera obtener al final
 		RestUsuarioConsultaDTO restReturnDTO = new RestUsuarioConsultaDTO();
@@ -103,6 +105,8 @@ public class UsuarioControllerTest {
 		updateDTO.setCorreoCorporativo("prueba@gmail.com");
 		updateDTO.setContrasenia("pass12345");
 		updateDTO.setActivo(true);
+		updateDTO.setContraseniaNueva("pass1234567");
+		updateDTO.setContraseniaNuevaRepetida("pass1234567");
 
 		// DTO que devuelve el servicio de gestión
 		UsuarioDTO mockReturnDTO = new UsuarioDTO();
@@ -113,6 +117,8 @@ public class UsuarioControllerTest {
 		mockReturnDTO.setCorreoCorporativo("prueba@gmail.com");
 		mockReturnDTO.setContrasenia("pass12345");
 		mockReturnDTO.setActivo(true);
+		mockReturnDTO.setContraseniaNueva(null);
+		mockReturnDTO.setContraseniaNuevaRepetida(null);
 
 		mockReturnDTO.setRoles(gestionRoles);
 
@@ -134,6 +140,8 @@ public class UsuarioControllerTest {
 		assertEquals(updateDTO.getCorreoCorporativo(), capturedDTO.getCorreoCorporativo());
 		assertEquals(updateDTO.getContrasenia(), capturedDTO.getContrasenia());
 		assertEquals(updateDTO.getActivo(), capturedDTO.getActivo());
+		assertEquals(updateDTO.getContraseniaNueva(), capturedDTO.getContraseniaNueva());
+		assertEquals(updateDTO.getContraseniaNuevaRepetida(), capturedDTO.getContraseniaNuevaRepetida());
 	}
 
 	@Test
@@ -179,6 +187,8 @@ public class UsuarioControllerTest {
 		mockReturnDTO.setContrasenia("pass12345");
 		mockReturnDTO.setActivo(true);
 		mockReturnDTO.setRoles(gestionRoles);
+		mockReturnDTO.setContraseniaNueva(null);
+		mockReturnDTO.setContraseniaNuevaRepetida(null);
 
 		// DTO que se espera obtener al final
 		RestUsuarioConsultaDTO restReturnDTO = new RestUsuarioConsultaDTO();
@@ -254,6 +264,8 @@ public class UsuarioControllerTest {
 		mockReturnDTO1.setContrasenia("pass12345_1");
 		mockReturnDTO1.setActivo(true);
 		mockReturnDTO1.setRoles(gestionRoles);
+		mockReturnDTO1.setContraseniaNueva(null);
+		mockReturnDTO1.setContraseniaNuevaRepetida(null);
 
 		UsuarioDTO mockReturnDTO2 = new UsuarioDTO();
 		mockReturnDTO2.setId(2L);
@@ -264,6 +276,8 @@ public class UsuarioControllerTest {
 		mockReturnDTO2.setContrasenia("pass12345_2");
 		mockReturnDTO2.setActivo(false);
 		mockReturnDTO2.setRoles(gestionRoles);
+		mockReturnDTO2.setContraseniaNueva(null);
+		mockReturnDTO2.setContraseniaNuevaRepetida(null);
 
 		List<UsuarioDTO> mockReturnDTOList = new ArrayList<>();
 		mockReturnDTOList.add(mockReturnDTO1);
@@ -345,6 +359,8 @@ public class UsuarioControllerTest {
 		mockReturnDTO.setContrasenia("pass12345");
 		mockReturnDTO.setActivo(false); // Se marcaría a FALSE en la base de datos
 		mockReturnDTO.setRoles(gestionRoles);
+		mockReturnDTO.setContraseniaNueva(null);
+		mockReturnDTO.setContraseniaNuevaRepetida(null);
 
 		// DTO que se espera obtener al final
 		RestUsuarioConsultaDTO restReturnDTO = new RestUsuarioConsultaDTO();
@@ -399,6 +415,8 @@ public class UsuarioControllerTest {
 		mockReturnDTO.setContrasenia("pass12345");
 		mockReturnDTO.setActivo(true);
 		mockReturnDTO.setRoles(gestionRoles); // Se quitaría el permiso de administrador
+		mockReturnDTO.setContraseniaNueva(null);
+		mockReturnDTO.setContraseniaNuevaRepetida(null);
 
 		// DTO que se espera obtener al final
 		RestUsuarioConsultaDTO restReturnDTO = new RestUsuarioConsultaDTO();

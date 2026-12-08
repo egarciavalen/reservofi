@@ -48,17 +48,23 @@ public abstract class UsuarioMapperDecorator implements UsuarioMapper {
 			usuarioRelacion = mapper.DTOAentidad(dto, entidad);
 		}
 
-		// Únicamente si llega una contraseña desde el DTO
-		if (dto.getContrasenia() != null) {
+		// Si hay una contraseña nueva se asigna al valor que guardar
+		if (dto.getContraseniaNueva() != null && !dto.getContraseniaNueva().isEmpty()) {
+			dto.setContrasenia(dto.getContraseniaNueva());
+		}
+
+		// Si coincide el hash se entiende que no es necesario actualizar la contraseña
+		if (!(dto.getContrasenia().equals(usuarioRelacion.getContrasenia()))) {
 			// Hash de la contrasenia
 			// Esto es esencial, puesto que a) no hay que guardar contrasenias en plano y b) si no se hace, la autenticación fallará
 			usuarioRelacion.setContrasenia(passwordEncoder.encode(dto.getContrasenia()));
 		}
 
+
 		// Roles
 		Set<Rol> rolesUsuario = new HashSet<>();
-		if (dto.getRoles()!= null && !dto.getRoles().isEmpty()) {
-			for (UsuarioRolDTO usuarioRol :  dto.getRoles()) {
+		if (dto.getRoles() != null && !dto.getRoles().isEmpty()) {
+			for (UsuarioRolDTO usuarioRol : dto.getRoles()) {
 				Rol rol = baseRolService.findById(usuarioRol.getId());
 				rolesUsuario.add(rol);
 			}

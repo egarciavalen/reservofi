@@ -37,4 +37,8 @@ public class RestUsuarioGuardadoDTO extends RestEntidadGuardadoDTO {
 
 	// Los roles asignados al usuario que guardar
 	private List<RestUsuarioRolDTO> roles;
+
+	// Campos adicionales en caso de que el usuario quiera actualizar su contraseña
+	private String contraseniaNueva;
+	private String contraseniaNuevaRepetida;
 }

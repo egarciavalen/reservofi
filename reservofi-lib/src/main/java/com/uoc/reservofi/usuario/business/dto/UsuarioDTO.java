@@ -29,12 +29,15 @@ public class UsuarioDTO extends GestionEntidadDTO {
 	@Size(max = 100, message = "usuario.correoCorporativo.tamanio.maximo")
 	private String correoCorporativo;
 
-	// Para las actualizaciones la contraseña se hace opcional
-	// Si no, se vuelve a sobreescribir el hash y se pierde información
+	@NotNull(message = "contrasenia.obligatorio")
 	private String contrasenia;
 
 	@NotNull(message = "usuario.activo.obligatorio")
 	private Boolean activo;
 
 	private List<UsuarioRolDTO> roles;
+
+	// Campos adicionales en caso de que el usuario decida actualizar el perfil
+	private String contraseniaNueva;
+	private String contraseniaNuevaRepetida;
 }

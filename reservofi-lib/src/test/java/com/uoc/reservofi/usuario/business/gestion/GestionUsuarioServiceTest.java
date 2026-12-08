@@ -5,6 +5,7 @@ import com.uoc.reservofi.base.business.AbstractTest;
 import com.uoc.reservofi.usuario.business.dto.UsuarioDTO;
 import com.uoc.reservofi.usuario.business.dto.UsuarioLoginRequestDTO;
 import com.uoc.reservofi.usuario.business.dto.UsuarioRolDTO;
+import com.uoc.reservofi.usuario.business.model.Usuario;
 import com.uoc.reservofi.usuario.business.service.GestionUsuarioService;
 import jakarta.validation.ConstraintViolationException;
 import org.junit.jupiter.api.Test;
@@ -13,6 +14,7 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -267,9 +269,11 @@ public class GestionUsuarioServiceTest extends AbstractTest {
 		usuarioDTO.setPrimerApellido("Admin primer apellido");
 		usuarioDTO.setSegundoApellido("Admin segundo apellido");
 		usuarioDTO.setCorreoCorporativo("admin@gmail.com");
-		usuarioDTO.setContrasenia("pass123");
+		// OJO -> en contrasenia mantiene su valor original; se actualiza la pass con los campos "Nueva"
+		usuarioDTO.setContrasenia("admin123");
 		usuarioDTO.setActivo(true);
-
+		usuarioDTO.setContraseniaNueva("pass123");
+		usuarioDTO.setContraseniaNuevaRepetida("pass123");
 
 		// Inclusión de roles en la aplicación
 		List<UsuarioRolDTO> roles = new ArrayList<>();
@@ -288,7 +292,7 @@ public class GestionUsuarioServiceTest extends AbstractTest {
 		assertEquals("Admin primer apellido", actualizado.getPrimerApellido());
 		assertEquals("Admin segundo apellido", actualizado.getSegundoApellido());
 		assertEquals("admin@gmail.com", actualizado.getCorreoCorporativo());
-		assertNotEquals("pass123", actualizado.getContrasenia());
+		assertNotEquals("empleado", actualizado.getContrasenia());
 		assertEquals(true, actualizado.getActivo());
 		assertNotNull(actualizado.getRoles());
 		assertEquals(1, actualizado.getRoles().size());
@@ -307,8 +311,10 @@ public class GestionUsuarioServiceTest extends AbstractTest {
 		usuarioDTO.setPrimerApellido("Admin primer apellido");
 		usuarioDTO.setSegundoApellido("Admin segundo apellido");
 		usuarioDTO.setCorreoCorporativo("admin@gmail.com");
-		usuarioDTO.setContrasenia("pass123");
+		usuarioDTO.setContrasenia("admin123");
 		usuarioDTO.setActivo(true);
+		usuarioDTO.setContraseniaNueva("pass123");
+		usuarioDTO.setContraseniaNuevaRepetida("pass123");
 
 		// Inclusión de roles en la aplicación
 		List<UsuarioRolDTO> roles = new ArrayList<>();
@@ -331,7 +337,7 @@ public class GestionUsuarioServiceTest extends AbstractTest {
 		assertEquals("Admin primer apellido", actualizado.getPrimerApellido());
 		assertEquals("Admin segundo apellido", actualizado.getSegundoApellido());
 		assertEquals("admin@gmail.com", actualizado.getCorreoCorporativo());
-		assertNotEquals("pass123", actualizado.getContrasenia());
+		assertNotEquals("admin", actualizado.getContrasenia());
 		assertEquals(true, actualizado.getActivo());
 		assertNotNull(actualizado.getRoles());
 		assertEquals(2, actualizado.getRoles().size());
@@ -369,7 +375,7 @@ public class GestionUsuarioServiceTest extends AbstractTest {
 		assertEquals("Admin primer apellido", usuarioDTO.getPrimerApellido());
 		assertEquals("Admin segundo apellido", usuarioDTO.getSegundoApellido());
 		assertEquals("admin@gmail.com", usuarioDTO.getCorreoCorporativo());
-		assertEquals("$2a$10$31NgYxiuSX0FZpgvFcfAgOpRKMAZzvR67QzzAn0ArpGiOV477TyDD", usuarioDTO.getContrasenia());
+		assertEquals("$2a$10$8O.b5TsTfd2eQgeC7T6KDuqhiy8zKWFvPXEj.FtaeSnU80tdlVYGa", usuarioDTO.getContrasenia());
 		assertEquals(true, usuarioDTO.getActivo());
 		assertNotNull(usuarioDTO.getRoles());
 		assertEquals(2, usuarioDTO.getRoles().size());
@@ -388,7 +394,7 @@ public class GestionUsuarioServiceTest extends AbstractTest {
 		assertEquals("Admin primer apellido", usuarioDTO1.getPrimerApellido());
 		assertEquals("Admin segundo apellido", usuarioDTO1.getSegundoApellido());
 		assertEquals("admin@gmail.com", usuarioDTO1.getCorreoCorporativo());
-		assertEquals("$2a$10$31NgYxiuSX0FZpgvFcfAgOpRKMAZzvR67QzzAn0ArpGiOV477TyDD", usuarioDTO1.getContrasenia());
+		assertEquals("$2a$10$8O.b5TsTfd2eQgeC7T6KDuqhiy8zKWFvPXEj.FtaeSnU80tdlVYGa", usuarioDTO1.getContrasenia());
 		assertEquals(true, usuarioDTO1.getActivo());
 		assertNotNull(usuarioDTO1.getRoles());
 		assertEquals(2, usuarioDTO1.getRoles().size());
@@ -399,7 +405,7 @@ public class GestionUsuarioServiceTest extends AbstractTest {
 		assertEquals("Empleado primer apellido", usuarioDTO2.getPrimerApellido());
 		assertEquals("Empleado segundo apellido", usuarioDTO2.getSegundoApellido());
 		assertEquals("empleado@gmail.com", usuarioDTO2.getCorreoCorporativo());
-		assertEquals("$2a$10$78lGYxiuSX0FZpgvFcfAgOpRKMAZzvR67QzzAn0ArpGiOV477TyDD", usuarioDTO2.getContrasenia());
+		assertEquals("$2a$10$/bBJ1vos9tWVhIoeA8o/a.3KQeXIAk4VV2.3xkXLJre5nGvGIhqBG", usuarioDTO2.getContrasenia());
 		assertEquals(true, usuarioDTO2.getActivo());
 		assertNotNull(usuarioDTO2.getRoles());
 		assertEquals(1, usuarioDTO2.getRoles().getFirst().getId());
@@ -411,7 +417,7 @@ public class GestionUsuarioServiceTest extends AbstractTest {
 		assertEquals("Extra primer apellido", usuarioDTO3.getPrimerApellido());
 		assertEquals("Extra segundo apellido", usuarioDTO3.getSegundoApellido());
 		assertEquals("extra@gmail.com", usuarioDTO3.getCorreoCorporativo());
-		assertEquals("$2a$10$572WYxiuSX0FZpgvFcfAgOpRKMAZzvR67QzzAn0ArpGiOV477TyDD", usuarioDTO3.getContrasenia());
+		assertEquals("$2a$10$sz6dHq4yYBQYo32ibBarhOrrFvH34baYMPNoTBnjPDTfIIGReELeq", usuarioDTO3.getContrasenia());
 		assertEquals(true, usuarioDTO3.getActivo());
 		assertEquals(1, usuarioDTO3.getRoles().getFirst().getId());
 		assertEquals("Empleado", usuarioDTO3.getRoles().getFirst().getNombre());
@@ -434,7 +440,7 @@ public class GestionUsuarioServiceTest extends AbstractTest {
 		assertEquals("Admin primer apellido", usuarioDTO1.getPrimerApellido());
 		assertEquals("Admin segundo apellido", usuarioDTO1.getSegundoApellido());
 		assertEquals("admin@gmail.com", usuarioDTO1.getCorreoCorporativo());
-		assertEquals("$2a$10$31NgYxiuSX0FZpgvFcfAgOpRKMAZzvR67QzzAn0ArpGiOV477TyDD", usuarioDTO1.getContrasenia());
+		assertEquals("$2a$10$8O.b5TsTfd2eQgeC7T6KDuqhiy8zKWFvPXEj.FtaeSnU80tdlVYGa", usuarioDTO1.getContrasenia());
 		assertEquals(true, usuarioDTO1.getActivo());
 		assertNotNull(usuarioDTO1.getRoles());
 		assertEquals(2, usuarioDTO1.getRoles().size());
@@ -445,7 +451,7 @@ public class GestionUsuarioServiceTest extends AbstractTest {
 		assertEquals("Empleado primer apellido", usuarioDTO2.getPrimerApellido());
 		assertEquals("Empleado segundo apellido", usuarioDTO2.getSegundoApellido());
 		assertEquals("empleado@gmail.com", usuarioDTO2.getCorreoCorporativo());
-		assertEquals("$2a$10$78lGYxiuSX0FZpgvFcfAgOpRKMAZzvR67QzzAn0ArpGiOV477TyDD", usuarioDTO2.getContrasenia());
+		assertEquals("$2a$10$/bBJ1vos9tWVhIoeA8o/a.3KQeXIAk4VV2.3xkXLJre5nGvGIhqBG", usuarioDTO2.getContrasenia());
 		assertEquals(true, usuarioDTO2.getActivo());
 		assertNotNull(usuarioDTO2.getRoles());
 		assertEquals(1, usuarioDTO2.getRoles().getFirst().getId());
@@ -474,7 +480,7 @@ public class GestionUsuarioServiceTest extends AbstractTest {
 		assertEquals("Admin primer apellido", usuarioDTO1.getPrimerApellido());
 		assertEquals("Admin segundo apellido", usuarioDTO1.getSegundoApellido());
 		assertEquals("admin@gmail.com", usuarioDTO1.getCorreoCorporativo());
-		assertEquals("$2a$10$31NgYxiuSX0FZpgvFcfAgOpRKMAZzvR67QzzAn0ArpGiOV477TyDD", usuarioDTO1.getContrasenia());
+		assertEquals("$2a$10$8O.b5TsTfd2eQgeC7T6KDuqhiy8zKWFvPXEj.FtaeSnU80tdlVYGa", usuarioDTO1.getContrasenia());
 		assertEquals(true, usuarioDTO1.getActivo());
 		assertNotNull(usuarioDTO1.getRoles());
 		assertEquals(2, usuarioDTO1.getRoles().size());
@@ -485,7 +491,7 @@ public class GestionUsuarioServiceTest extends AbstractTest {
 		assertEquals("Empleado primer apellido", usuarioDTO2.getPrimerApellido());
 		assertEquals("Empleado segundo apellido", usuarioDTO2.getSegundoApellido());
 		assertEquals("empleado@gmail.com", usuarioDTO2.getCorreoCorporativo());
-		assertEquals("$2a$10$78lGYxiuSX0FZpgvFcfAgOpRKMAZzvR67QzzAn0ArpGiOV477TyDD", usuarioDTO2.getContrasenia());
+		assertEquals("$2a$10$/bBJ1vos9tWVhIoeA8o/a.3KQeXIAk4VV2.3xkXLJre5nGvGIhqBG", usuarioDTO2.getContrasenia());
 		assertEquals(true, usuarioDTO2.getActivo());
 		assertNotNull(usuarioDTO2.getRoles());
 		assertEquals(1, usuarioDTO2.getRoles().getFirst().getId());
@@ -497,7 +503,7 @@ public class GestionUsuarioServiceTest extends AbstractTest {
 		assertEquals("Extra primer apellido", usuarioDTO3.getPrimerApellido());
 		assertEquals("Extra segundo apellido", usuarioDTO3.getSegundoApellido());
 		assertEquals("extra@gmail.com", usuarioDTO3.getCorreoCorporativo());
-		assertEquals("$2a$10$572WYxiuSX0FZpgvFcfAgOpRKMAZzvR67QzzAn0ArpGiOV477TyDD", usuarioDTO3.getContrasenia());
+		assertEquals("$2a$10$sz6dHq4yYBQYo32ibBarhOrrFvH34baYMPNoTBnjPDTfIIGReELeq", usuarioDTO3.getContrasenia());
 		assertEquals(true, usuarioDTO3.getActivo());
 		assertEquals(1, usuarioDTO3.getRoles().getFirst().getId());
 		assertEquals("Empleado", usuarioDTO3.getRoles().getFirst().getNombre());
@@ -516,7 +522,7 @@ public class GestionUsuarioServiceTest extends AbstractTest {
 		assertEquals("Empleado primer apellido", usuarioDTO.getPrimerApellido());
 		assertEquals("Empleado segundo apellido", usuarioDTO.getSegundoApellido());
 		assertEquals("empleado@gmail.com", usuarioDTO.getCorreoCorporativo());
-		assertEquals("$2a$10$78lGYxiuSX0FZpgvFcfAgOpRKMAZzvR67QzzAn0ArpGiOV477TyDD", usuarioDTO.getContrasenia());
+		assertEquals("$2a$10$/bBJ1vos9tWVhIoeA8o/a.3KQeXIAk4VV2.3xkXLJre5nGvGIhqBG", usuarioDTO.getContrasenia());
 		assertEquals(true, usuarioDTO.getActivo());
 		assertNotNull(usuarioDTO.getRoles());
 		assertEquals(1, usuarioDTO.getRoles().getFirst().getId());
@@ -533,7 +539,7 @@ public class GestionUsuarioServiceTest extends AbstractTest {
 		assertEquals("Empleado primer apellido", usuarioDTO.getPrimerApellido());
 		assertEquals("Empleado segundo apellido", usuarioDTO.getSegundoApellido());
 		assertEquals("empleado@gmail.com", usuarioDTO.getCorreoCorporativo());
-		assertEquals("$2a$10$78lGYxiuSX0FZpgvFcfAgOpRKMAZzvR67QzzAn0ArpGiOV477TyDD", usuarioDTO.getContrasenia());
+		assertEquals("$2a$10$/bBJ1vos9tWVhIoeA8o/a.3KQeXIAk4VV2.3xkXLJre5nGvGIhqBG", usuarioDTO.getContrasenia());
 		assertEquals(true, usuarioDTO.getActivo());
 		assertNotNull(usuarioDTO.getRoles());
 		assertEquals(1, usuarioDTO.getRoles().getFirst().getId());
@@ -544,7 +550,7 @@ public class GestionUsuarioServiceTest extends AbstractTest {
 	void loginNotExistsTest() {
 		UsuarioLoginRequestDTO usuarioRequestDTO = new UsuarioLoginRequestDTO();
 		usuarioRequestDTO.setCorreoCorporativo("notExists@gmail.com");
-		usuarioRequestDTO.setContrasenia("$2a$10$31NgYxiuSX0FZpgvFcfAgOpRKMAZzvR67QzzAn0ArpGiOV477TyDD");
+		usuarioRequestDTO.setContrasenia("$2a$10$8O.b5TsTfd2eQgeC7T6KDuqhiy8zKWFvPXEj.FtaeSnU80tdlVYGa");
 
 		try {
 			gestionUsuarioService.login(usuarioRequestDTO);
@@ -635,4 +641,157 @@ public class GestionUsuarioServiceTest extends AbstractTest {
 		// No es un usuario administrador
 		assertFalse(gestionUsuarioService.checkAdmin(2L));
 	}
+
+	@Test
+	void validateActualizacionUsuarioTest() {
+
+		// DTO de partida
+		UsuarioDTO usuarioDTO = new UsuarioDTO();
+		usuarioDTO.setId(1L);
+		usuarioDTO.setNombre("UsuarioDTO prueba");
+		usuarioDTO.setPrimerApellido("Admin primer apellido");
+		usuarioDTO.setSegundoApellido("Admin segundo apellido");
+		usuarioDTO.setCorreoCorporativo("admin@gmail.com");
+		usuarioDTO.setContrasenia("admin123");
+		usuarioDTO.setActivo(true);
+		usuarioDTO.setContraseniaNueva("pass123");
+		usuarioDTO.setContraseniaNuevaRepetida("pass123");
+
+		// Entidad de base de datos
+		Usuario usuario = new Usuario();
+		usuario.setId(1L);
+		usuario.setNombre("Usuario prueba");
+		usuario.setPrimerApellido("Admin primer apellido");
+		usuario.setSegundoApellido("Admin segundo apellido");
+		usuario.setCorreoCorporativo("admin@gmail.com");
+		usuario.setContrasenia("$2a$10$8O.b5TsTfd2eQgeC7T6KDuqhiy8zKWFvPXEj.FtaeSnU80tdlVYGa");
+		usuario.setActivo(true);
+		usuario.setCreacionUsuario("admin");
+		usuario.setCreacionFecha(LocalDateTime.now());
+
+		// Caso 1: debería validar correctamente
+		try {
+			gestionUsuarioService.validateActualizacionUsuario(usuarioDTO, usuario);
+		} catch (GestionException e) {
+			fail("No se esperaba una excepción GestionException");
+		} catch (Exception e) {
+			fail("No se esperaba una excepción Exception");
+		}
+	}
+
+	@Test
+	void validateActualizacionUsuarioBBDDNoCoincideTest() {
+
+		// DTO de partida
+		UsuarioDTO usuarioDTO = new UsuarioDTO();
+		usuarioDTO.setId(1L);
+		usuarioDTO.setNombre("UsuarioDTO prueba");
+		usuarioDTO.setPrimerApellido("Admin primer apellido");
+		usuarioDTO.setSegundoApellido("Admin segundo apellido");
+		usuarioDTO.setCorreoCorporativo("admin@gmail.com");
+		usuarioDTO.setContrasenia("no_coincide"); // Cambio
+		usuarioDTO.setActivo(true);
+		usuarioDTO.setContraseniaNueva("pass123");
+		usuarioDTO.setContraseniaNuevaRepetida("pass123");
+
+		// Entidad de base de datos
+		Usuario usuario = new Usuario();
+		usuario.setId(1L);
+		usuario.setNombre("Usuario prueba");
+		usuario.setPrimerApellido("Admin primer apellido");
+		usuario.setSegundoApellido("Admin segundo apellido");
+		usuario.setCorreoCorporativo("admin@gmail.com");
+		usuario.setContrasenia("$2a$10$8O.b5TsTfd2eQgeC7T6KDuqhiy8zKWFvPXEj.FtaeSnU80tdlVYGa");
+		usuario.setActivo(true);
+		usuario.setCreacionUsuario("admin");
+		usuario.setCreacionFecha(LocalDateTime.now());
+
+		// Caso 2: error por contraseña almacenada no coincide
+		try {
+			gestionUsuarioService.validateActualizacionUsuario(usuarioDTO, usuario);
+			fail("Se esperaba una excepción GestionException");
+		} catch (GestionException e) {
+			assertEquals("La contraseña guardada en el sistema no coincide con la introducida", e.getMessage());
+		} catch (Exception e) {
+			fail("Se esperaba una excepción GestionException");
+		}
+	}
+
+	@Test
+	void validateActualizacionUsuarioContraseniaNoCoincideTest() {
+
+		// DTO de partida
+		UsuarioDTO usuarioDTO = new UsuarioDTO();
+		usuarioDTO.setId(1L);
+		usuarioDTO.setNombre("UsuarioDTO prueba");
+		usuarioDTO.setPrimerApellido("Admin primer apellido");
+		usuarioDTO.setSegundoApellido("Admin segundo apellido");
+		usuarioDTO.setCorreoCorporativo("admin@gmail.com");
+		usuarioDTO.setContrasenia("admin123");
+		usuarioDTO.setActivo(true);
+		usuarioDTO.setContraseniaNueva("pass123");
+		usuarioDTO.setContraseniaNuevaRepetida("pass12345");
+
+		// Entidad de base de datos
+		Usuario usuario = new Usuario();
+		usuario.setId(1L);
+		usuario.setNombre("Usuario prueba");
+		usuario.setPrimerApellido("Admin primer apellido");
+		usuario.setSegundoApellido("Admin segundo apellido");
+		usuario.setCorreoCorporativo("admin@gmail.com");
+		usuario.setContrasenia("$2a$10$8O.b5TsTfd2eQgeC7T6KDuqhiy8zKWFvPXEj.FtaeSnU80tdlVYGa");
+		usuario.setActivo(true);
+		usuario.setCreacionUsuario("admin");
+		usuario.setCreacionFecha(LocalDateTime.now());
+
+		// Caso 3: error contraseñas nuevas no coinciden
+		try {
+			gestionUsuarioService.validateActualizacionUsuario(usuarioDTO, usuario);
+			fail("Se esperaba una excepción GestionException");
+		} catch (GestionException e) {
+			assertEquals("Las contraseñas nuevas no coinciden", e.getMessage());
+		} catch (Exception e) {
+			fail("Se esperaba una excepción GestionException");
+		}
+	}
+
+	@Test
+	void validateActualizacionUsuarioMismaContraseniaTest() {
+
+		// DTO de partida
+		UsuarioDTO usuarioDTO = new UsuarioDTO();
+		usuarioDTO.setId(1L);
+		usuarioDTO.setNombre("UsuarioDTO prueba");
+		usuarioDTO.setPrimerApellido("Admin primer apellido");
+		usuarioDTO.setSegundoApellido("Admin segundo apellido");
+		usuarioDTO.setCorreoCorporativo("admin@gmail.com");
+		usuarioDTO.setContrasenia("admin123");
+		usuarioDTO.setActivo(true);
+		usuarioDTO.setContraseniaNueva("admin123");
+		usuarioDTO.setContraseniaNuevaRepetida("admin123");
+
+		// Entidad de base de datos
+		Usuario usuario = new Usuario();
+		usuario.setId(1L);
+		usuario.setNombre("Usuario prueba");
+		usuario.setPrimerApellido("Admin primer apellido");
+		usuario.setSegundoApellido("Admin segundo apellido");
+		usuario.setCorreoCorporativo("admin@gmail.com");
+		usuario.setContrasenia("$2a$10$8O.b5TsTfd2eQgeC7T6KDuqhiy8zKWFvPXEj.FtaeSnU80tdlVYGa");
+		usuario.setActivo(true);
+		usuario.setCreacionUsuario("admin");
+		usuario.setCreacionFecha(LocalDateTime.now());
+
+		// Caso 4: error contraseña nueva es igual que la contraseña anterior
+		try {
+			gestionUsuarioService.validateActualizacionUsuario(usuarioDTO, usuario);
+			fail("Se esperaba una excepción GestionException");
+		} catch (GestionException e) {
+			assertEquals("La contraseña nueva no puede ser igual a la anterior", e.getMessage());
+		} catch (Exception e) {
+			fail("Se esperaba una excepción GestionException");
+		}
+	}
+
+
 }

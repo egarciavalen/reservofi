@@ -129,7 +129,7 @@ public class BaseUsuarioServiceTest extends AbstractTest {
 		usuario.setPrimerApellido("Admin primer apellido");
 		usuario.setSegundoApellido("Admin segundo apellido");
 		usuario.setCorreoCorporativo("admin@gmail.com");
-		usuario.setContrasenia("$2a$10$31NgYxiuSX0FZpgvFcfAgOpRKMAZzvR67QzzAn0ArpGiOV477TyDD");
+		usuario.setContrasenia("$2a$10$8O.b5TsTfd2eQgeC7T6KDuqhiy8zKWFvPXEj.FtaeSnU80tdlVYGa");
 		usuario.setActivo(true);
 		usuario.setCreacionUsuario("admin");
 		usuario.setCreacionFecha(LocalDateTime.now());
@@ -145,7 +145,7 @@ public class BaseUsuarioServiceTest extends AbstractTest {
 		assertEquals("Admin primer apellido", actualizado.getPrimerApellido());
 		assertEquals("Admin segundo apellido", actualizado.getSegundoApellido());
 		assertEquals("admin@gmail.com", actualizado.getCorreoCorporativo());
-		assertEquals("$2a$10$31NgYxiuSX0FZpgvFcfAgOpRKMAZzvR67QzzAn0ArpGiOV477TyDD", actualizado.getContrasenia());
+		assertEquals("$2a$10$8O.b5TsTfd2eQgeC7T6KDuqhiy8zKWFvPXEj.FtaeSnU80tdlVYGa", actualizado.getContrasenia());
 		assertEquals(true, actualizado.getActivo());
 		assertEquals("admin", actualizado.getCreacionUsuario());
 		assertNotNull(actualizado.getCreacionFecha());
@@ -171,7 +171,7 @@ public class BaseUsuarioServiceTest extends AbstractTest {
 		usuario.setPrimerApellido("Admin primer apellido");
 		usuario.setSegundoApellido("Admin segundo apellido");
 		usuario.setCorreoCorporativo("admin@gmail.com");
-		usuario.setContrasenia("$2a$10$31NgYxiuSX0FZpgvFcfAgOpRKMAZzvR67QzzAn0ArpGiOV477TyDD");
+		usuario.setContrasenia("$2a$10$8O.b5TsTfd2eQgeC7T6KDuqhiy8zKWFvPXEj.FtaeSnU80tdlVYGa");
 		usuario.setActivo(true);
 		usuario.setCreacionUsuario("admin");
 		usuario.setCreacionFecha(LocalDateTime.now());
@@ -187,7 +187,7 @@ public class BaseUsuarioServiceTest extends AbstractTest {
 		assertEquals("Admin primer apellido", actualizado.getPrimerApellido());
 		assertEquals("Admin segundo apellido", actualizado.getSegundoApellido());
 		assertEquals("admin@gmail.com", actualizado.getCorreoCorporativo());
-		assertEquals("$2a$10$31NgYxiuSX0FZpgvFcfAgOpRKMAZzvR67QzzAn0ArpGiOV477TyDD", actualizado.getContrasenia());
+		assertEquals("$2a$10$8O.b5TsTfd2eQgeC7T6KDuqhiy8zKWFvPXEj.FtaeSnU80tdlVYGa", actualizado.getContrasenia());
 		assertEquals(true, actualizado.getActivo());
 		assertEquals("admin", actualizado.getCreacionUsuario());
 		assertNotNull(actualizado.getCreacionFecha());
@@ -291,7 +291,7 @@ public class BaseUsuarioServiceTest extends AbstractTest {
 		assertEquals("Admin primer apellido", usuario.getPrimerApellido());
 		assertEquals("Admin segundo apellido", usuario.getSegundoApellido());
 		assertEquals("admin@gmail.com", usuario.getCorreoCorporativo());
-		assertEquals("$2a$10$31NgYxiuSX0FZpgvFcfAgOpRKMAZzvR67QzzAn0ArpGiOV477TyDD", usuario.getContrasenia());
+		assertEquals("$2a$10$8O.b5TsTfd2eQgeC7T6KDuqhiy8zKWFvPXEj.FtaeSnU80tdlVYGa", usuario.getContrasenia());
 		assertEquals(true, usuario.getActivo());
 		assertEquals("admin", usuario.getCreacionUsuario());
 		assertNotNull(usuario.getCreacionFecha());
@@ -314,7 +314,7 @@ public class BaseUsuarioServiceTest extends AbstractTest {
 		assertEquals("Admin primer apellido", usuario1.getPrimerApellido());
 		assertEquals("Admin segundo apellido", usuario1.getSegundoApellido());
 		assertEquals("admin@gmail.com", usuario1.getCorreoCorporativo());
-		assertEquals("$2a$10$31NgYxiuSX0FZpgvFcfAgOpRKMAZzvR67QzzAn0ArpGiOV477TyDD", usuario1.getContrasenia());
+		assertEquals("$2a$10$8O.b5TsTfd2eQgeC7T6KDuqhiy8zKWFvPXEj.FtaeSnU80tdlVYGa", usuario1.getContrasenia());
 		assertEquals(true, usuario1.getActivo());
 		assertEquals("admin", usuario1.getCreacionUsuario());
 		assertNotNull(usuario1.getCreacionFecha());
@@ -328,7 +328,7 @@ public class BaseUsuarioServiceTest extends AbstractTest {
 		assertEquals("Empleado primer apellido", usuario2.getPrimerApellido());
 		assertEquals("Empleado segundo apellido", usuario2.getSegundoApellido());
 		assertEquals("empleado@gmail.com", usuario2.getCorreoCorporativo());
-		assertEquals("$2a$10$78lGYxiuSX0FZpgvFcfAgOpRKMAZzvR67QzzAn0ArpGiOV477TyDD", usuario2.getContrasenia());
+		assertEquals("$2a$10$/bBJ1vos9tWVhIoeA8o/a.3KQeXIAk4VV2.3xkXLJre5nGvGIhqBG", usuario2.getContrasenia());
 		assertEquals(true, usuario2.getActivo());
 		assertEquals("admin", usuario2.getCreacionUsuario());
 		assertNotNull(usuario2.getCreacionFecha());
@@ -346,7 +346,7 @@ public class BaseUsuarioServiceTest extends AbstractTest {
 		assertEquals("Extra primer apellido", usuario3.getPrimerApellido());
 		assertEquals("Extra segundo apellido", usuario3.getSegundoApellido());
 		assertEquals("extra@gmail.com", usuario3.getCorreoCorporativo());
-		assertEquals("$2a$10$572WYxiuSX0FZpgvFcfAgOpRKMAZzvR67QzzAn0ArpGiOV477TyDD", usuario3.getContrasenia());
+		assertEquals("$2a$10$sz6dHq4yYBQYo32ibBarhOrrFvH34baYMPNoTBnjPDTfIIGReELeq", usuario3.getContrasenia());
 		assertEquals(true, usuario3.getActivo());
 		assertEquals("admin", usuario3.getCreacionUsuario());
 		assertNotNull(usuario3.getCreacionFecha());
@@ -376,7 +376,7 @@ public class BaseUsuarioServiceTest extends AbstractTest {
 		assertEquals("Admin primer apellido", usuario1.getPrimerApellido());
 		assertEquals("Admin segundo apellido", usuario1.getSegundoApellido());
 		assertEquals("admin@gmail.com", usuario1.getCorreoCorporativo());
-		assertEquals("$2a$10$31NgYxiuSX0FZpgvFcfAgOpRKMAZzvR67QzzAn0ArpGiOV477TyDD", usuario1.getContrasenia());
+		assertEquals("$2a$10$8O.b5TsTfd2eQgeC7T6KDuqhiy8zKWFvPXEj.FtaeSnU80tdlVYGa", usuario1.getContrasenia());
 		assertEquals(true, usuario1.getActivo());
 		assertEquals("admin", usuario1.getCreacionUsuario());
 		assertNotNull(usuario1.getCreacionFecha());
@@ -390,7 +390,7 @@ public class BaseUsuarioServiceTest extends AbstractTest {
 		assertEquals("Empleado primer apellido", usuario2.getPrimerApellido());
 		assertEquals("Empleado segundo apellido", usuario2.getSegundoApellido());
 		assertEquals("empleado@gmail.com", usuario2.getCorreoCorporativo());
-		assertEquals("$2a$10$78lGYxiuSX0FZpgvFcfAgOpRKMAZzvR67QzzAn0ArpGiOV477TyDD", usuario2.getContrasenia());
+		assertEquals("$2a$10$/bBJ1vos9tWVhIoeA8o/a.3KQeXIAk4VV2.3xkXLJre5nGvGIhqBG", usuario2.getContrasenia());
 		assertEquals(true, usuario2.getActivo());
 		assertEquals("admin", usuario2.getCreacionUsuario());
 		assertNotNull(usuario2.getCreacionFecha());
@@ -421,7 +421,7 @@ public class BaseUsuarioServiceTest extends AbstractTest {
 		assertEquals("Admin primer apellido", usuario1.getPrimerApellido());
 		assertEquals("Admin segundo apellido", usuario1.getSegundoApellido());
 		assertEquals("admin@gmail.com", usuario1.getCorreoCorporativo());
-		assertEquals("$2a$10$31NgYxiuSX0FZpgvFcfAgOpRKMAZzvR67QzzAn0ArpGiOV477TyDD", usuario1.getContrasenia());
+		assertEquals("$2a$10$8O.b5TsTfd2eQgeC7T6KDuqhiy8zKWFvPXEj.FtaeSnU80tdlVYGa", usuario1.getContrasenia());
 		assertEquals(true, usuario1.getActivo());
 		assertEquals("admin", usuario1.getCreacionUsuario());
 		assertNotNull(usuario1.getCreacionFecha());
@@ -435,7 +435,7 @@ public class BaseUsuarioServiceTest extends AbstractTest {
 		assertEquals("Empleado primer apellido", usuario2.getPrimerApellido());
 		assertEquals("Empleado segundo apellido", usuario2.getSegundoApellido());
 		assertEquals("empleado@gmail.com", usuario2.getCorreoCorporativo());
-		assertEquals("$2a$10$78lGYxiuSX0FZpgvFcfAgOpRKMAZzvR67QzzAn0ArpGiOV477TyDD", usuario2.getContrasenia());
+		assertEquals("$2a$10$/bBJ1vos9tWVhIoeA8o/a.3KQeXIAk4VV2.3xkXLJre5nGvGIhqBG", usuario2.getContrasenia());
 		assertEquals(true, usuario2.getActivo());
 		assertEquals("admin", usuario2.getCreacionUsuario());
 		assertNotNull(usuario2.getCreacionFecha());
@@ -453,7 +453,7 @@ public class BaseUsuarioServiceTest extends AbstractTest {
 		assertEquals("Extra primer apellido", usuario3.getPrimerApellido());
 		assertEquals("Extra segundo apellido", usuario3.getSegundoApellido());
 		assertEquals("extra@gmail.com", usuario3.getCorreoCorporativo());
-		assertEquals("$2a$10$572WYxiuSX0FZpgvFcfAgOpRKMAZzvR67QzzAn0ArpGiOV477TyDD", usuario3.getContrasenia());
+		assertEquals("$2a$10$sz6dHq4yYBQYo32ibBarhOrrFvH34baYMPNoTBnjPDTfIIGReELeq", usuario3.getContrasenia());
 		assertEquals(true, usuario3.getActivo());
 		assertEquals("admin", usuario3.getCreacionUsuario());
 		assertNotNull(usuario3.getCreacionFecha());
@@ -479,7 +479,7 @@ public class BaseUsuarioServiceTest extends AbstractTest {
 		assertEquals("Empleado primer apellido", usuario.getPrimerApellido());
 		assertEquals("Empleado segundo apellido", usuario.getSegundoApellido());
 		assertEquals("empleado@gmail.com", usuario.getCorreoCorporativo());
-		assertEquals("$2a$10$78lGYxiuSX0FZpgvFcfAgOpRKMAZzvR67QzzAn0ArpGiOV477TyDD", usuario.getContrasenia());
+		assertEquals("$2a$10$/bBJ1vos9tWVhIoeA8o/a.3KQeXIAk4VV2.3xkXLJre5nGvGIhqBG", usuario.getContrasenia());
 		assertEquals(true, usuario.getActivo());
 		assertEquals("admin", usuario.getCreacionUsuario());
 		assertNotNull(usuario.getCreacionFecha());
@@ -503,7 +503,7 @@ public class BaseUsuarioServiceTest extends AbstractTest {
 		assertEquals("Empleado primer apellido", usuario.getPrimerApellido());
 		assertEquals("Empleado segundo apellido", usuario.getSegundoApellido());
 		assertEquals("empleado@gmail.com", usuario.getCorreoCorporativo());
-		assertEquals("$2a$10$78lGYxiuSX0FZpgvFcfAgOpRKMAZzvR67QzzAn0ArpGiOV477TyDD", usuario.getContrasenia());
+		assertEquals("$2a$10$/bBJ1vos9tWVhIoeA8o/a.3KQeXIAk4VV2.3xkXLJre5nGvGIhqBG", usuario.getContrasenia());
 		assertEquals(true, usuario.getActivo());
 		assertEquals("admin", usuario.getCreacionUsuario());
 		assertNotNull(usuario.getCreacionFecha());

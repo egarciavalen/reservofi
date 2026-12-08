@@ -18,10 +18,12 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.Objects;
 
 @Service(GestionUsuarioService.BEAN_NAME)
 @RequiredArgsConstructor
@@ -39,6 +41,9 @@ public class GestionUsuarioServiceImpl extends AbstractGestionEntidadServiceImpl
 	// Gestión de token JWT
 	private final AuthenticationManager authenticationManager;
 	private final JwtService jwtService;
+
+	// Para autenticación de contraseña en el perfil
+	private final PasswordEncoder passwordEncoder;
 
 	@Override
 	public UsuarioDTO insert(@Valid UsuarioDTO dto) {
@@ -61,10 +66,35 @@ public class GestionUsuarioServiceImpl extends AbstractGestionEntidadServiceImpl
 			LOGGER.error("Se está intentando actualizar una entidad no existente. Identificador del usuario: {}", dto.getId());
 			throw new GestionException("No se ha podido procesar la actualización del elemento. Por favor, contacte con el administrador.");
 		}
+
+		// Antes de mapear la información se revisan las validaciones
+		validateActualizacionUsuario(dto, entidadBD);
+
 		Usuario entidad = usuarioMapper.DTOAentidad(dto, entidadBD);
 
 		entidad = baseUsuarioService.update(entidad);
 		return usuarioMapper.entidadADTO(entidad);
+	}
+
+	public void validateActualizacionUsuario(@Valid UsuarioDTO dto, Usuario entidadBD) {
+
+		// Si se pasa el hash y coincide con el de base de datos se descarta esta validación
+		if (!Objects.equals(dto.getContrasenia(), entidadBD.getContrasenia())) {
+			// Primero se revisa que coincida la contraseña introducida con la guardada en base de datos
+			if (!passwordEncoder.matches(dto.getContrasenia(), entidadBD.getContrasenia())) {
+				throw new GestionException("La contraseña guardada en el sistema no coincide con la introducida");
+			}
+		}
+
+		// Luego si el usuario introdujo una nueva contraseña se asigna
+		if (dto.getContraseniaNueva() != null && !dto.getContraseniaNueva().isEmpty()) {
+			if (!dto.getContraseniaNueva().equals(dto.getContraseniaNuevaRepetida())) {
+				throw new GestionException("Las contraseñas nuevas no coinciden");
+			}
+			if (dto.getContrasenia().equals(dto.getContraseniaNueva())) {
+				throw new GestionException("La contraseña nueva no puede ser igual a la anterior");
+			}
+		}
 	}
 
 	@Override
@@ -219,7 +249,6 @@ public class GestionUsuarioServiceImpl extends AbstractGestionEntidadServiceImpl
 		usuarioDTO.setRoles(rolesUsuario);
 
 		// Devolver el DTO
-		usuarioDTO.setContrasenia(null); // Para que no reescriba la contraseña
 		return this.update(usuarioDTO);
 	}
 
