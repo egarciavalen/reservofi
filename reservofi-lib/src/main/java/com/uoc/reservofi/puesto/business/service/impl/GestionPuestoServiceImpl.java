@@ -32,7 +32,7 @@ public class GestionPuestoServiceImpl extends AbstractGestionEntidadServiceImpl<
 	public PuestoDTO insert(@Valid PuestoDTO dto) {
 
 		// Validaciones adicionales sobre el puesto
-		validatePuestoCoincidentes(dto);
+		validatePuesto(dto);
 
 		Puesto entidad = puestoMapper.DTOAentidad(dto);
 		entidad = basePuestoService.insert(entidad);
@@ -54,60 +54,11 @@ public class GestionPuestoServiceImpl extends AbstractGestionEntidadServiceImpl<
 		}
 
 		// Validaciones adicionales sobre el puesto
-		validatePuestoCoincidentes(dto);
+		validatePuesto(dto);
 
 		Puesto entidad = puestoMapper.DTOAentidad(dto, entidadBD);
 		entidad = basePuestoService.update(entidad);
 		return puestoMapper.entidadADTO(entidad);
-	}
-
-	private void validatePuestoCoincidentes(@Valid PuestoDTO dto) {
-
-		List<Puesto> puestoDTOList = this.basePuestoService.findBySalaId(dto.getIdSala());
-
-		// Validación de que el puesto que se quiere introducir no coincida en coordenadas
-		// con un puesto ya existente en el sistema
-
-		boolean coincidePuesto = false;
-
-		double dtoXInicial = dto.getCoordenadaX().doubleValue();
-		double dtoXFinal = dto.getCoordenadaX().doubleValue() + dto.getAncho().doubleValue();
-		double dtoYInicial = dto.getCoordenadaY().doubleValue();
-		double dtoYFinal = dto.getCoordenadaY().doubleValue() + dto.getAlto().doubleValue();
-
-
-		for (Puesto puesto : puestoDTOList) {
-
-			double puestoXInicial = puesto.getCoordenadaX().doubleValue();
-			double puestoXFinal = puesto.getCoordenadaX().doubleValue() + puesto.getAncho().doubleValue();
-			double puestoYInicial = puesto.getCoordenadaY().doubleValue();
-			double puestoYFinal = puesto.getCoordenadaY().doubleValue() + puesto.getAlto().doubleValue();
-
-			// Las coordenadas x e y reflejan la esquina superior izquierda
-			// Hay que revisar que las áreas no queden encajadas en algún punto
-
-			// El planteamiento es revisar las intersecciones entre los ejes x e y; si
-			// en ambos ejes hay solapamiento entre los puntos iniciales y finales entonces
-			// se considera que se está intentando crear un puesto solapado; por ejemplo:
-			//  |--------------| <- dto (intercambiable)
-			//      |---------------| <- entidad (intercambiable)
-
-			if (isInterseccionEje(dtoXInicial, dtoXFinal, puestoXInicial, puestoXFinal)
-					&& isInterseccionEje(dtoYInicial, dtoYFinal, puestoYInicial, puestoYFinal)) {
-				coincidePuesto = true;
-				break;
-			}
-
-
-		}
-
-		if (coincidePuesto) {
-			throw new GestionException("No se puede crear un puesto encima de otro");
-		}
-	}
-
-	private boolean isInterseccionEje(double dtoInicial, double dtoFinal, double puestoInicial, double puestoFinal) {
-		return dtoInicial < puestoFinal && puestoInicial < dtoFinal;
 	}
 
 	@Override
@@ -174,5 +125,68 @@ public class GestionPuestoServiceImpl extends AbstractGestionEntidadServiceImpl<
 		} else {
 			LOGGER.debug("No se han encontrado puestos para borrar para la sala con identificador: {}", idSala);
 		}
+	}
+
+	// *** VALIDACIONES ADICIONALES ***
+
+	private void validatePuesto(PuestoDTO dto) {
+
+		// Inclusión de validaciones adicionales para los puestos
+
+		List<Puesto> puestoDTOList = this.basePuestoService.findBySalaId(dto.getIdSala());
+
+		// Validaciones sobre si un puesot coincide sobre otro
+
+		if (puestoDTOList != null && !puestoDTOList.isEmpty()) {
+			validatePuestoCoincidentes(dto, puestoDTOList);
+		}
+
+	}
+
+	public void validatePuestoCoincidentes(PuestoDTO dto, List<Puesto> puestoDTOList) {
+
+		// Validación de que el puesto que se quiere introducir no coincida en coordenadas
+		// con un puesto ya existente en el sistema
+
+		boolean coincidePuesto = false;
+
+		double dtoXInicial = dto.getCoordenadaX().doubleValue();
+		double dtoXFinal = dto.getCoordenadaX().doubleValue() + dto.getAncho().doubleValue();
+		double dtoYInicial = dto.getCoordenadaY().doubleValue();
+		double dtoYFinal = dto.getCoordenadaY().doubleValue() + dto.getAlto().doubleValue();
+
+
+		for (Puesto puesto : puestoDTOList) {
+
+			double puestoXInicial = puesto.getCoordenadaX().doubleValue();
+			double puestoXFinal = puesto.getCoordenadaX().doubleValue() + puesto.getAncho().doubleValue();
+			double puestoYInicial = puesto.getCoordenadaY().doubleValue();
+			double puestoYFinal = puesto.getCoordenadaY().doubleValue() + puesto.getAlto().doubleValue();
+
+			// Las coordenadas x e y reflejan la esquina superior izquierda
+			// Hay que revisar que las áreas no queden encajadas en algún punto
+
+			// El planteamiento es revisar las intersecciones entre los ejes x e y; si
+			// en ambos ejes hay solapamiento entre los puntos iniciales y finales entonces
+			// se considera que se está intentando crear un puesto solapado; por ejemplo:
+			//  |--------------| <- dto (intercambiable)
+			//      |---------------| <- entidad (intercambiable)
+
+			if (isInterseccionEje(dtoXInicial, dtoXFinal, puestoXInicial, puestoXFinal)
+					&& isInterseccionEje(dtoYInicial, dtoYFinal, puestoYInicial, puestoYFinal)) {
+				coincidePuesto = true;
+				break;
+			}
+
+
+		}
+
+		if (coincidePuesto) {
+			throw new GestionException("No se puede crear un puesto encima de otro");
+		}
+	}
+
+	private boolean isInterseccionEje(double dtoInicial, double dtoFinal, double puestoInicial, double puestoFinal) {
+		return dtoInicial < puestoFinal && puestoInicial < dtoFinal;
 	}
 }

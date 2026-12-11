@@ -1,7 +1,9 @@
 package com.uoc.reservofi.puesto.business.gestion;
 
+import com.uoc.reservofi.base.busines.exception.GestionException;
 import com.uoc.reservofi.base.business.AbstractTest;
 import com.uoc.reservofi.puesto.business.dto.PuestoDTO;
+import com.uoc.reservofi.puesto.business.model.Puesto;
 import com.uoc.reservofi.puesto.business.service.GestionPuestoService;
 import jakarta.validation.ConstraintViolationException;
 import org.junit.jupiter.api.Test;
@@ -260,20 +262,20 @@ public class GestionPuestoServiceTest extends AbstractTest {
 		PuestoDTO puestoDTO = new PuestoDTO();
 		puestoDTO.setId(1L); // ID existente
 		puestoDTO.setNombre("PuestoDTO prueba");
-		puestoDTO.setCoordenadaX(BigDecimal.valueOf(55.55));
-		puestoDTO.setCoordenadaY(BigDecimal.valueOf(43.22));
-		puestoDTO.setAncho(BigDecimal.valueOf(31.42));
-		puestoDTO.setAlto(BigDecimal.valueOf(11.64));
+		puestoDTO.setCoordenadaX(BigDecimal.valueOf(13.55));
+		puestoDTO.setCoordenadaY(BigDecimal.valueOf(23.22));
+		puestoDTO.setAncho(BigDecimal.valueOf(11.42));
+		puestoDTO.setAlto(BigDecimal.valueOf(21.64));
 		puestoDTO.setIdSala(1L);
 
 		PuestoDTO actualizado = gestionPuestoService.update(puestoDTO);
 		assertNotNull(actualizado);
 		assertEquals(1L, actualizado.getId());
 		assertEquals("PuestoDTO prueba", actualizado.getNombre());
-		assertEquals(BigDecimal.valueOf(55.55), actualizado.getCoordenadaX());
-		assertEquals(BigDecimal.valueOf(43.22), actualizado.getCoordenadaY());
-		assertEquals(BigDecimal.valueOf(31.42), actualizado.getAncho());
-		assertEquals(BigDecimal.valueOf(11.64), actualizado.getAlto());
+		assertEquals(BigDecimal.valueOf(13.55), actualizado.getCoordenadaX());
+		assertEquals(BigDecimal.valueOf(23.22), actualizado.getCoordenadaY());
+		assertEquals(BigDecimal.valueOf(11.42), actualizado.getAncho());
+		assertEquals(BigDecimal.valueOf(21.64), actualizado.getAlto());
 		assertEquals(1L, actualizado.getIdSala());
 		assertEquals("Sala 1", actualizado.getNombreSala());
 		assertEquals("src/main/resources/static/images/img1.png", actualizado.getRutaImagen());
@@ -475,5 +477,148 @@ public class GestionPuestoServiceTest extends AbstractTest {
 		assertEquals(2, puestoDTO.getReservaVigenteDTOList().size()); // Puesto con ID 2 tiene 2 reservas vigentes
 		assertEquals(3, puestoDTO.getReservaVigenteDTOList().getFirst().getId());
 		assertEquals(4, puestoDTO.getReservaVigenteDTOList().get(1).getId());
+	}
+
+	@Test
+	void validatePuestoCoincidentesOKTest() {
+
+		// Hay más campos obligatorios de Puesto y PuestoDTO, pero se omiten para centrarse en la validación
+
+		PuestoDTO puestoDTO = new PuestoDTO();
+		puestoDTO.setCoordenadaX(BigDecimal.valueOf(10.00));
+		puestoDTO.setAncho(BigDecimal.valueOf(10.00));
+		puestoDTO.setCoordenadaY(BigDecimal.valueOf(10.00));
+		puestoDTO.setAlto(BigDecimal.valueOf(10.00));
+
+		Puesto puesto = new Puesto();
+		puesto.setCoordenadaX(BigDecimal.valueOf(80.00));
+		puesto.setAncho(BigDecimal.valueOf(10.00));
+		puesto.setCoordenadaY(BigDecimal.valueOf(80.00));
+		puesto.setAlto(BigDecimal.valueOf(10.00));
+		
+		// Los puestos NO tienen intersección en los ejes X/Y
+		// dtoInicial < puestoFinal && puestoInicial < dtoFinal
+
+		try {
+			gestionPuestoService.validatePuestoCoincidentes(puestoDTO, List.of(puesto));
+		} catch (GestionException e) {
+			fail("No se esperaba una GestionException");
+		} catch (Exception e) {
+			fail("No se esperaba una Exception");
+		}
+	}
+
+
+	@Test
+	void validatePuestoCoincidentesNoYTest() {
+
+		// Hay más campos obligatorios de Puesto y PuestoDTO, pero se omiten para centrarse en la validación
+
+		PuestoDTO puestoDTO = new PuestoDTO();
+		puestoDTO.setCoordenadaX(BigDecimal.valueOf(10.00));
+		puestoDTO.setAncho(BigDecimal.valueOf(10.00));
+		puestoDTO.setCoordenadaY(BigDecimal.valueOf(10.00));
+		puestoDTO.setAlto(BigDecimal.valueOf(10.00));
+
+		Puesto puesto = new Puesto();
+		puesto.setCoordenadaX(BigDecimal.valueOf(80.00));
+		puesto.setAncho(BigDecimal.valueOf(10.00));
+		puesto.setCoordenadaY(BigDecimal.valueOf(80.00));
+		puesto.setAlto(BigDecimal.valueOf(10.00));
+
+		// Los puestos pasan a tener intersección en el eje X, pero NO en el eje Y
+		// dtoInicial < puestoFinal && puestoInicial < dtoFinal
+
+		// DTO
+		puestoDTO.setCoordenadaX(BigDecimal.valueOf(10.00));
+		puestoDTO.setAncho(BigDecimal.valueOf(10.00));
+		// Entidad
+		puesto.setCoordenadaX(BigDecimal.valueOf(5.00));
+		puesto.setAncho(BigDecimal.valueOf(10.00));
+
+		try {
+			gestionPuestoService.validatePuestoCoincidentes(puestoDTO, List.of(puesto));
+		} catch (GestionException e) {
+			fail("No se esperaba una GestionException");
+		} catch (Exception e) {
+			fail("No se esperaba una Exception");
+		}
+	}
+
+	@Test
+	void validatePuestoCoincidentesNoXTest() {
+
+		// Hay más campos obligatorios de Puesto y PuestoDTO, pero se omiten para centrarse en la validación
+
+		PuestoDTO puestoDTO = new PuestoDTO();
+		puestoDTO.setCoordenadaX(BigDecimal.valueOf(10.00));
+		puestoDTO.setAncho(BigDecimal.valueOf(10.00));
+		puestoDTO.setCoordenadaY(BigDecimal.valueOf(10.00));
+		puestoDTO.setAlto(BigDecimal.valueOf(10.00));
+
+		Puesto puesto = new Puesto();
+		puesto.setCoordenadaX(BigDecimal.valueOf(80.00));
+		puesto.setAncho(BigDecimal.valueOf(10.00));
+		puesto.setCoordenadaY(BigDecimal.valueOf(80.00));
+		puesto.setAlto(BigDecimal.valueOf(10.00));
+
+		// Los puestos pasan a tener intersección en el eje Y, pero NO en el eje X
+		// dtoInicial < puestoFinal && puestoInicial < dtoFinal
+
+		// DTO
+		puestoDTO.setCoordenadaY(BigDecimal.valueOf(10.00));
+		puestoDTO.setAlto(BigDecimal.valueOf(10.00));
+		// Entidad
+		puesto.setCoordenadaY(BigDecimal.valueOf(5.00));
+		puesto.setAlto(BigDecimal.valueOf(10.00));
+
+		try {
+			gestionPuestoService.validatePuestoCoincidentes(puestoDTO, List.of(puesto));
+		} catch (GestionException e) {
+			fail("No se esperaba una GestionException");
+		} catch (Exception e) {
+			fail("No se esperaba una Exception");
+		}
+	}
+
+	@Test
+	void validatePuestoCoincidentesErrorTest() {
+
+		// Hay más campos obligatorios de Puesto y PuestoDTO, pero se omiten para centrarse en la validación
+
+		PuestoDTO puestoDTO = new PuestoDTO();
+		puestoDTO.setCoordenadaX(BigDecimal.valueOf(10.00));
+		puestoDTO.setAncho(BigDecimal.valueOf(10.00));
+		puestoDTO.setCoordenadaY(BigDecimal.valueOf(10.00));
+		puestoDTO.setAlto(BigDecimal.valueOf(10.00));
+
+		Puesto puesto = new Puesto();
+		puesto.setCoordenadaX(BigDecimal.valueOf(80.00));
+		puesto.setAncho(BigDecimal.valueOf(10.00));
+		puesto.setCoordenadaY(BigDecimal.valueOf(80.00));
+		puesto.setAlto(BigDecimal.valueOf(10.00));
+
+		// Los puestos pasan a tener intersección en el eje X e Y
+		// dtoInicial < puestoFinal && puestoInicial < dtoFinal
+
+		// DTO
+		puestoDTO.setCoordenadaX(BigDecimal.valueOf(10.00));
+		puestoDTO.setAncho(BigDecimal.valueOf(10.00));
+		puestoDTO.setCoordenadaY(BigDecimal.valueOf(10.00));
+		puestoDTO.setAlto(BigDecimal.valueOf(10.00));
+		// Entidad
+		puesto.setCoordenadaX(BigDecimal.valueOf(5.00));
+		puesto.setAncho(BigDecimal.valueOf(10.00));
+		puesto.setCoordenadaY(BigDecimal.valueOf(5.00));
+		puesto.setAlto(BigDecimal.valueOf(10.00));
+
+		try {
+			gestionPuestoService.validatePuestoCoincidentes(puestoDTO, List.of(puesto));
+			fail("Se esperaba una GestionException");
+		} catch (GestionException e) {
+			assertEquals("No se puede crear un puesto encima de otro", e.getMessage());
+		} catch (Exception e) {
+			fail("Se esperaba una GestionException");
+		}
 	}
 }
