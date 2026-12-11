@@ -8,5 +8,6 @@ import lombok.Setter;
 public class UsuarioLoginResponseDTO {
 	private String token;
 	private long idUsuario;
+	private Boolean isAdmin;
 	private long expiresIn;
 }

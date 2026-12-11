@@ -3,6 +3,7 @@ package com.uoc.reservofi.usuario.business.service.impl;
 import com.uoc.reservofi.base.busines.exception.GestionException;
 import com.uoc.reservofi.base.busines.security.jwt.JwtService;
 import com.uoc.reservofi.base.busines.service.impl.AbstractGestionEntidadServiceImpl;
+import com.uoc.reservofi.rol.business.model.Rol;
 import com.uoc.reservofi.rol.business.service.GestionRolService;
 import com.uoc.reservofi.usuario.business.dto.UsuarioDTO;
 import com.uoc.reservofi.usuario.business.dto.UsuarioLoginRequestDTO;
@@ -178,14 +179,24 @@ public class GestionUsuarioServiceImpl extends AbstractGestionEntidadServiceImpl
 		// Paso 2: se extrae el usuario de base de datos (previamente se ha revisado que existiera)
 		Usuario entidad = baseUsuarioService.findByCorreoCorporativo(requestDTO.getCorreoCorporativo());
 
-		// Paso 3: se genera el token
+		// Paso 3: se busca si el usuario tiene el rol administrador
+		boolean isAdmin = false;
+		for (Rol rol : entidad.getRoles()) {
+			if (rol.getNombre().equals("Administrador")) {
+				isAdmin = true;
+				break;
+			}
+		}
+
+		// Paso 4: se genera el token
 		String jwtToken = jwtService.generateToken(entidad);
 
-		// Paso 4: se construye la respuesta de vuelta
+		// Paso 5: se construye la respuesta de vuelta
 		UsuarioLoginResponseDTO responseDTO = new UsuarioLoginResponseDTO();
 		responseDTO.setToken(jwtToken);
 		responseDTO.setIdUsuario(entidad.getId());
 		responseDTO.setExpiresIn(jwtService.getExpirationTime());
+		responseDTO.setIsAdmin(isAdmin);
 
 		return responseDTO;
 	}

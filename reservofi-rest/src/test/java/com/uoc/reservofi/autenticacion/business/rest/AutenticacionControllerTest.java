@@ -118,6 +118,7 @@ public class AutenticacionControllerTest {
 		RestLoginResponseDTO restLoginResponseDTO = new RestLoginResponseDTO();
 		restLoginResponseDTO.setToken("token");
 		restLoginResponseDTO.setIdUsuario(1L);
+		restLoginResponseDTO.setIsAdmin(true);
 		restLoginResponseDTO.setExpiresIn(1000);
 
 		// DTO con el que se invoca al servicio de gestión
@@ -129,6 +130,7 @@ public class AutenticacionControllerTest {
 		UsuarioLoginResponseDTO mockResponseDTO = new UsuarioLoginResponseDTO();
 		mockResponseDTO.setToken("token");
 		mockResponseDTO.setIdUsuario(1L);
+		mockResponseDTO.setIsAdmin(true);
 		mockResponseDTO.setExpiresIn(1000);
 
 		// Mock del servicio de gestión

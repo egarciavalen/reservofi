@@ -48,6 +48,7 @@ public interface RestAutenticacionMapper {
 	@BeanMapping(ignoreByDefault = true)
 	@Mapping(source = "token", target = "token")
 	@Mapping(source = "idUsuario", target = "idUsuario")
+	@Mapping(source = "isAdmin", target = "isAdmin")
 	@Mapping(source = "expiresIn", target = "expiresIn")
 	RestLoginResponseDTO loginResponseDTOARestResponseDTO(UsuarioLoginResponseDTO dto);
 }
