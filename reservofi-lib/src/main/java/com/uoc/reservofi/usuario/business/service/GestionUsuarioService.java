@@ -21,8 +21,6 @@ public interface GestionUsuarioService extends GestionEntidadService<UsuarioDTO>
 
 	UsuarioDTO toggleAdmin(Long idUsuario);
 
-	boolean checkAdmin(Long idUsuario);
-
 	// Se hace público para poder realizar pruebas unitarias con mayor facilidad
 	void validateActualizacionUsuario(@Valid UsuarioDTO dto, Usuario entidadBD);
 }

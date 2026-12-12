@@ -34,6 +34,12 @@ public class JwtConfiguration {
 	@Value("${reservofi.images.routes}")
 	private String reservofiImageRoute;
 
+	@Value("${reservofi.frontend.local.url}")
+	private String frontendLocalUrl;
+
+	@Value("${reservofi.frontend.prod.url}")
+	private String frontendProdUrl;
+
 	@Bean
 	public SecurityFilterChain securityFilterChain(HttpSecurity http) {
 
@@ -60,7 +66,7 @@ public class JwtConfiguration {
 		CorsConfiguration configuration = new CorsConfiguration();
 
 		// Puerto frontend (si NO coincide, no se podrá conectar)
-		configuration.setAllowedOrigins(List.of("http://localhost:8000", "https://egarciavalen.github.io"));
+		configuration.setAllowedOrigins(List.of(frontendLocalUrl, frontendProdUrl));
 		// Opciones
 		configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE"));
 		// Headers

@@ -30,7 +30,6 @@ public class GestionPuestoServiceImpl extends AbstractGestionEntidadServiceImpl<
 
 	@Override
 	public PuestoDTO insert(@Valid PuestoDTO dto) {
-
 		// Validaciones adicionales sobre el puesto
 		validatePuesto(dto);
 
@@ -63,7 +62,6 @@ public class GestionPuestoServiceImpl extends AbstractGestionEntidadServiceImpl<
 
 	@Override
 	public void deleteById(Long id) {
-
 		// Previamente a borrar el puesto, hay que borrar las reservas asociadas
 		this.gestionReservaService.deleteByPuestoId(id);
 		basePuestoService.deleteById(id);
@@ -177,8 +175,6 @@ public class GestionPuestoServiceImpl extends AbstractGestionEntidadServiceImpl<
 				coincidePuesto = true;
 				break;
 			}
-
-
 		}
 
 		if (coincidePuesto) {

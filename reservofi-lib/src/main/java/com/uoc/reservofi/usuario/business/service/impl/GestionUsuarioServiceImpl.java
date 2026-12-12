@@ -262,27 +262,4 @@ public class GestionUsuarioServiceImpl extends AbstractGestionEntidadServiceImpl
 		// Devolver el DTO
 		return this.update(usuarioDTO);
 	}
-
-	@Override
-	public boolean checkAdmin(Long idUsuario) {
-		UsuarioDTO usuarioDTO = this.findById(idUsuario);
-
-		// Validación
-		if (usuarioDTO == null) {
-			LOGGER.error("Se está intentando determinar el rol de una entidad no existente. Identificador del usuario: {}", idUsuario);
-			throw new GestionException("No se ha podido procesar la actualización del elemento. Por favor, contacte con el administrador.");
-		}
-
-		List<UsuarioRolDTO> rolesUsuario = usuarioDTO.getRoles();
-
-		if (rolesUsuario != null && !rolesUsuario.isEmpty()) {
-			for (UsuarioRolDTO usuarioRolDTO : rolesUsuario) {
-				if (usuarioRolDTO.getNombre().equals("Administrador")) {
-					return true;
-				}
-			}
-		}
-		return false;
-	}
-
 }

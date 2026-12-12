@@ -252,4 +252,77 @@ public class ReservaControllerTest {
 		// Se verifica que se hayan llamado al servicio de gestión 1 vez
 		verify(gestionReservaService).findAllReservaVigente();
 	}
+
+	@Test
+	void findReservaVigenteByUsuarioIdTest() throws Exception {
+		// Parámetro de entrada
+		Long idUsuario = 1L;
+
+		// Lista de DTOs que devuelve el servicio de gestión
+		ReservaDTO mockReturnDTO1 = new ReservaDTO();
+		mockReturnDTO1.setId(1L);
+		mockReturnDTO1.setFechaInicio(LocalDateTime.of(2026, 10, 10, 0, 0));
+		mockReturnDTO1.setFechaFin(LocalDateTime.of(2026, 10, 11, 0, 0));
+		mockReturnDTO1.setIdPuesto(1L);
+		mockReturnDTO1.setIdUsuario(idUsuario);
+		mockReturnDTO1.setCorreoCorporativo("admin@gmail.com");
+		mockReturnDTO1.setNombrePuesto("Puesto 1");
+		mockReturnDTO1.setNombreSala("Sala 1");
+		mockReturnDTO1.setRutaImagen("src/main/resources/static/images/img1.png");
+		mockReturnDTO1.setReservaActiva(false);
+
+		ReservaDTO mockReturnDTO2 = new ReservaDTO();
+		mockReturnDTO2.setId(2L);
+		mockReturnDTO2.setFechaInicio(LocalDateTime.of(2026, 10, 11, 0, 0));
+		mockReturnDTO2.setFechaFin(LocalDateTime.of(2026, 10, 12, 0, 0));
+		mockReturnDTO2.setIdPuesto(2L);
+		mockReturnDTO2.setIdUsuario(idUsuario);
+		mockReturnDTO2.setCorreoCorporativo("admin@gmail.com");
+		mockReturnDTO2.setNombrePuesto("Puesto 2");
+		mockReturnDTO2.setNombreSala("Sala 2");
+		mockReturnDTO2.setRutaImagen("src/main/resources/static/images/img2.png");
+		mockReturnDTO2.setReservaActiva(true);
+
+		List<ReservaDTO> mockReturnDTOList = new ArrayList<>();
+		mockReturnDTOList.add(mockReturnDTO1);
+		mockReturnDTOList.add(mockReturnDTO2);
+
+		// Lista de DTOs que se espera obtener al final
+		RestReservaConsultaDTO restReturnDTO1 = new RestReservaConsultaDTO();
+		restReturnDTO1.setId(1L);
+		restReturnDTO1.setFechaInicio(LocalDateTime.of(2026, 10, 10, 0, 0));
+		restReturnDTO1.setFechaFin(LocalDateTime.of(2026, 10, 11, 0, 0));
+		restReturnDTO1.setIdPuesto(1L);
+		restReturnDTO1.setIdUsuario(idUsuario);
+		restReturnDTO1.setCorreoCorporativo("admin@gmail.com");
+		restReturnDTO1.setNombrePuesto("Puesto 1");
+		restReturnDTO1.setNombreSala("Sala 1");
+		restReturnDTO1.setRutaImagen("src/main/resources/static/images/img1.png");
+		restReturnDTO1.setReservaActiva(false);
+
+		RestReservaConsultaDTO restReturnDTO2 = new RestReservaConsultaDTO();
+		restReturnDTO2.setId(2L);
+		restReturnDTO2.setFechaInicio(LocalDateTime.of(2026, 10, 11, 0, 0));
+		restReturnDTO2.setFechaFin(LocalDateTime.of(2026, 10, 12, 0, 0));
+		restReturnDTO2.setIdPuesto(2L);
+		restReturnDTO2.setIdUsuario(idUsuario);
+		restReturnDTO2.setCorreoCorporativo("admin@gmail.com");
+		restReturnDTO2.setNombrePuesto("Puesto 2");
+		restReturnDTO2.setNombreSala("Sala 2");
+		restReturnDTO2.setRutaImagen("src/main/resources/static/images/img2.png");
+		restReturnDTO2.setReservaActiva(true);
+
+		List<RestReservaConsultaDTO> restReturnDTOList = new ArrayList<>();
+		restReturnDTOList.add(restReturnDTO1);
+		restReturnDTOList.add(restReturnDTO2);
+
+		// Mock del servicio de gestión
+		when(gestionReservaService.findReservaVigenteByUsuarioId(idUsuario)).thenReturn(mockReturnDTOList);
+
+		mockMvc.perform(get("/api/reserva/vigente/usuario/{id}", idUsuario)).
+				andExpect(status().isOk()).andExpect(content().json(objectMapper.writeValueAsString(restReturnDTOList), JsonCompareMode.STRICT));
+
+		// Se verifica que se hayan llamado al servicio de gestión 1 vez
+		verify(gestionReservaService).findReservaVigenteByUsuarioId(idUsuario);
+	}
 }

@@ -11,10 +11,7 @@ import java.math.BigDecimal;
 @Getter
 @Setter
 @Entity
-@Table(name = "Puesto", uniqueConstraints = @UniqueConstraint(
-		name = "uq_puesto_nombre",
-		columnNames = "nombre")
-)
+@Table(name = "Puesto")
 public class Puesto extends BaseEntidad {
 
 

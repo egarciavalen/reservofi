@@ -19,7 +19,7 @@ public class UsuarioController {
 
 	private final RestUsuarioService restUsuarioService;
 
-	// ¿Insert? -> Controlador de autenticación
+	// Register/Login tienen su propio controlador
 
 	@PreAuthorize("hasAuthority('Empleado')")
 	@PutMapping("/usuario/{id}")
@@ -39,7 +39,7 @@ public class UsuarioController {
 		return usuarioConsultaDTO;
 	}
 
-	@PreAuthorize("hasAuthority('Empleado')")
+	@PreAuthorize("hasAuthority('Administrador')")
 	@GetMapping("/usuario")
 	@ResponseStatus(HttpStatus.OK)
 	List<RestUsuarioConsultaDTO> findAll() {
@@ -64,11 +64,4 @@ public class UsuarioController {
 		return restUsuarioService.toggleAdmin(id);
 	}
 
-
-	@PreAuthorize("hasAuthority('Empleado')")
-	@GetMapping("/usuario/{id}/checkAdmin")
-	@ResponseStatus(HttpStatus.OK)
-	boolean checkAdmin(@PathVariable Long id) {
-		return restUsuarioService.checkAdmin(id);
-	}
 }

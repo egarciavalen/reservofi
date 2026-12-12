@@ -6,12 +6,12 @@
     <parent>
         <groupId>com.uoc.reservofi</groupId>
         <artifactId>reservofi</artifactId>
-        <version>0.0.1-SNAPSHOT</version>
+        <version>0.1.0-SNAPSHOT</version>
     </parent>
 
     <artifactId>reservofi-lib</artifactId>
 
-    <name>reservofi</name>
+    <name>reservofi-lib</name>
     <description>Módulo centrado en la lógica interna de las entidades</description>
 
     <properties>

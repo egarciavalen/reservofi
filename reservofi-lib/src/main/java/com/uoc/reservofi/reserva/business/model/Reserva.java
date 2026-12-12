@@ -12,7 +12,9 @@ import java.time.LocalDateTime;
 @Getter
 @Setter
 @Entity
-@Table(name = "Reserva")
+@Table(name = "Reserva", uniqueConstraints = @UniqueConstraint(
+		name = "uq_reserva_puesto_fechas",
+		columnNames = {"id_puesto", "fecha_inicio", "fecha_fin"}))
 public class Reserva extends BaseEntidad {
 
 	@Column(name = "fecha_inicio", nullable = false)

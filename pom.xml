@@ -10,10 +10,12 @@
     </parent>
     <groupId>com.uoc.reservofi</groupId>
     <artifactId>reservofi</artifactId>
-    <version>0.0.1-SNAPSHOT</version>
+    <version>0.1.0-SNAPSHOT</version>
     <packaging>pom</packaging>
+
     <name>reservofi</name>
     <description>Proyecto para gestionar el backend de la aplicación</description>
+
     <url/>
     <licenses>
         <license/>

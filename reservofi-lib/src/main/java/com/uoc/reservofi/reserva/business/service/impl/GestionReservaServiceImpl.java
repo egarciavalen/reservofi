@@ -164,6 +164,7 @@ public class GestionReservaServiceImpl extends AbstractGestionEntidadServiceImpl
 		}
 	}
 
+	// *** VALIDACIONES ADICIONALES ***
 
 	public void validarReserva(@Valid ReservaDTO dto) throws GestionException {
 

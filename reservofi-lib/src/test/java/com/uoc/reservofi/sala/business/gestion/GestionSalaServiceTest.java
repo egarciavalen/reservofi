@@ -220,7 +220,4 @@ public class GestionSalaServiceTest extends AbstractTest {
 		assertEquals("src/main/resources/static/images/img2.png", salaDTO.getRutaImagen());
 		assertEquals("img2.png", salaDTO.getNombreImagen());
 	}
-
-	// TODO: PRUEBAS UNITARIAS PARA createWithImage/deleteWithImage
-
 }

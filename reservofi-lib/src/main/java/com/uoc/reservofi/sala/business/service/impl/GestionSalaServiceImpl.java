@@ -115,21 +115,9 @@ public class GestionSalaServiceImpl extends AbstractGestionEntidadServiceImpl<Sa
 	public SalaDTO createAndSaveImage(SalaDTO dto) {
 
 		try {
+
 			// Validaciones previas
-			if (dto.getImagen().getOriginalFilename() == null) {
-				LOGGER.error("No se ha podido recuperar el nombre de la imagen. Nombre de la sala: {}", dto.getNombre());
-				throw new GestionException("No se ha podido recuperar el nombre de la imagen. Por favor, vuelva a intentarlo o contacte con el administrador.");
-			}
-
-			if (dto.getImagen().getContentType() == null) {
-				LOGGER.error("No se ha podido recuperar información del tipo de la imagen. Nombre de la sala: {}", dto.getNombre());
-				throw new GestionException("No se ha podido recuperar información del tipo de la imagenPor favor, vuelva a intentarlo o contacte con el administrador.");
-			}
-
-			if (!(dto.getImagen().getContentType().equals("image/png") || dto.getImagen().getContentType().equals("image/jpeg"))) {
-				LOGGER.error("Se ha puesto un formato de imágen no válido; los admitidos son png y jpeg. Nombre de la sala: {}", dto.getNombre());
-				throw new GestionException("Los formatos de imagen admitidos son png y jpeg. Por favor, vuelva a intentarlo.");
-			}
+			validateGuardarImagen(dto);
 
 			// Primero hay que crear el directorio (si no existe), porque de lo contrario dará un AccessDeniedException
 			Path directorio = Path.of(reservofiImageRoute);
@@ -182,4 +170,23 @@ public class GestionSalaServiceImpl extends AbstractGestionEntidadServiceImpl<Sa
 		LOGGER.debug("Se ha borrado correctamente la sala con identificador: {}", id);
 	}
 
+	// *** VALIDACIONES ADICIONALES ***
+
+	private void validateGuardarImagen(SalaDTO dto) {
+		// Validaciones previas
+		if (dto.getImagen().getOriginalFilename() == null) {
+			LOGGER.error("No se ha podido recuperar el nombre de la imagen. Nombre de la sala: {}", dto.getNombre());
+			throw new GestionException("No se ha podido recuperar el nombre de la imagen. Por favor, vuelva a intentarlo o contacte con el administrador.");
+		}
+
+		if (dto.getImagen().getContentType() == null) {
+			LOGGER.error("No se ha podido recuperar información del tipo de la imagen. Nombre de la sala: {}", dto.getNombre());
+			throw new GestionException("No se ha podido recuperar información del tipo de la imagenPor favor, vuelva a intentarlo o contacte con el administrador.");
+		}
+
+		if (!(dto.getImagen().getContentType().equals("image/png") || dto.getImagen().getContentType().equals("image/jpeg"))) {
+			LOGGER.error("Se ha puesto un formato de imágen no válido; los admitidos son png y jpeg. Nombre de la sala: {}", dto.getNombre());
+			throw new GestionException("Los formatos de imagen admitidos son png y jpeg. Por favor, vuelva a intentarlo.");
+		}
+	}
 }

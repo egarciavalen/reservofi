@@ -623,26 +623,6 @@ public class GestionUsuarioServiceTest extends AbstractTest {
 	}
 
 	@Test
-	void checkAdminNotExistsTest() {
-		try {
-			gestionUsuarioService.checkAdmin(999L);
-		} catch (GestionException e) {
-			assertEquals("No se ha podido procesar la actualización del elemento. Por favor, contacte con el administrador.", e.getMessage());
-
-		} catch (Exception e) {
-			fail("Se esperaba una GestionException");
-		}
-	}
-
-	@Test
-	void checkAdminTest() {
-		// Es un usuario administrador
-		assertTrue(gestionUsuarioService.checkAdmin(1L));
-		// No es un usuario administrador
-		assertFalse(gestionUsuarioService.checkAdmin(2L));
-	}
-
-	@Test
 	void validateActualizacionUsuarioTest() {
 
 		// DTO de partida

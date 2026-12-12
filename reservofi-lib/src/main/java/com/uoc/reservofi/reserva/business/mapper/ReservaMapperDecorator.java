@@ -36,7 +36,6 @@ public abstract class ReservaMapperDecorator implements ReservaMapper {
 		return this.gestionLogicaAdicionalEntidad(dto, entidad);
 	}
 
-
 	private Reserva gestionLogicaAdicionalEntidad(ReservaDTO dto, Reserva entidad) {
 
 		Reserva reservaRelacion;
@@ -72,7 +71,6 @@ public abstract class ReservaMapperDecorator implements ReservaMapper {
 		ReservaDTO reservaDTO = mapper.entidadADTO(reserva);
 
 		// Se verifica si la reserva está activa en este momento
-
 		LocalDateTime fechaActual = LocalDateTime.now();
 
 		reservaDTO.setReservaActiva(fechaActual.isBefore(reservaDTO.getFechaFin())
