@@ -495,7 +495,7 @@ public class GestionPuestoServiceTest extends AbstractTest {
 		puesto.setAncho(BigDecimal.valueOf(10.00));
 		puesto.setCoordenadaY(BigDecimal.valueOf(80.00));
 		puesto.setAlto(BigDecimal.valueOf(10.00));
-		
+
 		// Los puestos NO tienen intersección en los ejes X/Y
 		// dtoInicial < puestoFinal && puestoInicial < dtoFinal
 
@@ -508,6 +508,35 @@ public class GestionPuestoServiceTest extends AbstractTest {
 		}
 	}
 
+	@Test
+	void validatePuestoCoincidentesMismoPuestoTest() {
+
+		// Hay más campos obligatorios de Puesto y PuestoDTO, pero se omiten para centrarse en la validación
+
+		PuestoDTO puestoDTO = new PuestoDTO();
+		puestoDTO.setCoordenadaX(BigDecimal.valueOf(10.00));
+		puestoDTO.setAncho(BigDecimal.valueOf(10.00));
+		puestoDTO.setCoordenadaY(BigDecimal.valueOf(10.00));
+		puestoDTO.setAlto(BigDecimal.valueOf(10.00));
+
+		Puesto puesto = new Puesto();
+		puesto.setCoordenadaX(BigDecimal.valueOf(80.00));
+		puesto.setAncho(BigDecimal.valueOf(10.00));
+		puesto.setCoordenadaY(BigDecimal.valueOf(80.00));
+		puesto.setAlto(BigDecimal.valueOf(10.00));
+
+		// Es una actualización de un puesto sin cambiar las coordenadas, no debería saltar excepción
+		puestoDTO.setId(99L);
+		puesto.setId(99L);
+
+		try {
+			gestionPuestoService.validatePuestoCoincidentes(puestoDTO, List.of(puesto));
+		} catch (GestionException e) {
+			fail("No se esperaba una GestionException");
+		} catch (Exception e) {
+			fail("No se esperaba una Exception");
+		}
+	}
 
 	@Test
 	void validatePuestoCoincidentesNoYTest() {

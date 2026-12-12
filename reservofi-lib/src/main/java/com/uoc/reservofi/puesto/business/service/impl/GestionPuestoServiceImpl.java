@@ -156,10 +156,20 @@ public class GestionPuestoServiceImpl extends AbstractGestionEntidadServiceImpl<
 
 		for (Puesto puesto : puestoDTOList) {
 
+			// Comprobación previa por si se quiere actualizar un puesto sin cambiar coordenadas
+			if (dto.getId() != null && dto.getId().equals(puesto.getId())
+					&& dto.getCoordenadaX().doubleValue() == puesto.getCoordenadaX().doubleValue()
+					&& dto.getCoordenadaY().doubleValue() == puesto.getCoordenadaY().doubleValue()
+					&& dto.getAncho().doubleValue() == puesto.getAncho().doubleValue()
+					&& dto.getAlto().doubleValue() == puesto.getAlto().doubleValue()) {
+				continue;
+			}
+
 			double puestoXInicial = puesto.getCoordenadaX().doubleValue();
 			double puestoXFinal = puesto.getCoordenadaX().doubleValue() + puesto.getAncho().doubleValue();
 			double puestoYInicial = puesto.getCoordenadaY().doubleValue();
 			double puestoYFinal = puesto.getCoordenadaY().doubleValue() + puesto.getAlto().doubleValue();
+
 
 			// Las coordenadas x e y reflejan la esquina superior izquierda
 			// Hay que revisar que las áreas no queden encajadas en algún punto
