@@ -20,7 +20,7 @@ public class PuestoDTO extends GestionEntidadDTO {
 	private Long idSala;
 
 	@NotEmpty(message = "puesto.nombre.obligatorio")
-	@Size(max = 100, message = "puesto.nombre.tamanio.maximo")
+	@Size(max = 2, message = "puesto.nombre.tamanio.maximo")
 	private String nombre;
 
 	@NotNull(message = "puesto.coordenadaX.obligatorio")

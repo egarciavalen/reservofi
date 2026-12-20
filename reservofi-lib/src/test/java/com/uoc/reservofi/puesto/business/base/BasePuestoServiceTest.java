@@ -29,7 +29,7 @@ public class BasePuestoServiceTest extends AbstractTest {
 	@Test
 	void insertTest() {
 		Puesto puesto = new Puesto();
-		puesto.setNombre("Puesto prueba");
+		puesto.setNombre("01");
 		puesto.setCoordenadaX(BigDecimal.valueOf(11.14));
 		puesto.setCoordenadaY(BigDecimal.valueOf(22.25));
 		puesto.setAncho(BigDecimal.valueOf(33.36));
@@ -40,7 +40,7 @@ public class BasePuestoServiceTest extends AbstractTest {
 
 		Puesto insertado = basePuestoService.insert(puesto);
 		assertNotNull(insertado);
-		assertEquals("Puesto prueba", insertado.getNombre());
+		assertEquals("01", insertado.getNombre());
 		assertEquals(BigDecimal.valueOf(11.14), insertado.getCoordenadaX());
 		assertEquals(BigDecimal.valueOf(22.25), insertado.getCoordenadaY());
 		assertEquals(BigDecimal.valueOf(33.36), insertado.getAncho());
@@ -70,7 +70,7 @@ public class BasePuestoServiceTest extends AbstractTest {
 	void insertIdExistsTest() {
 		Puesto puesto = new Puesto();
 		puesto.setId(1L);
-		puesto.setNombre("Puesto prueba");
+		puesto.setNombre("01");
 
 		try {
 			basePuestoService.insert(puesto);
@@ -87,7 +87,7 @@ public class BasePuestoServiceTest extends AbstractTest {
 	void updateTest() {
 		Puesto puesto = new Puesto();
 		puesto.setId(1L);
-		puesto.setNombre("Puesto prueba");
+		puesto.setNombre("01");
 
 		// Para esta prueba, se va a suponer que se rellenó la información correctamente desde el servicio de gestión
 		puesto.setCreacionUsuario("adminTest");
@@ -102,7 +102,7 @@ public class BasePuestoServiceTest extends AbstractTest {
 
 		Puesto actualizado = basePuestoService.update(puesto);
 		assertNotNull(actualizado);
-		assertEquals("Puesto prueba", actualizado.getNombre());
+		assertEquals("01", actualizado.getNombre());
 		assertEquals(BigDecimal.valueOf(55.55), actualizado.getCoordenadaX());
 		assertEquals(BigDecimal.valueOf(43.22), actualizado.getCoordenadaY());
 		assertEquals(BigDecimal.valueOf(31.42), actualizado.getAncho());
@@ -201,7 +201,7 @@ public class BasePuestoServiceTest extends AbstractTest {
 		Puesto puesto = basePuestoService.findById(1L);
 		assertNotNull(puesto);
 		assertEquals(1, puesto.getId());
-		assertEquals("Puesto 1", puesto.getNombre());
+		assertEquals("01", puesto.getNombre());
 		assertEquals(BigDecimal.valueOf(55.55), puesto.getCoordenadaX());
 		assertEquals(BigDecimal.valueOf(43.22), puesto.getCoordenadaY());
 		assertEquals(BigDecimal.valueOf(31.42), puesto.getAncho());
@@ -223,7 +223,7 @@ public class BasePuestoServiceTest extends AbstractTest {
 		Puesto puesto1 = puestos.getFirst();
 		assertNotNull(puesto1);
 		assertEquals(1, puesto1.getId());
-		assertEquals("Puesto 1", puesto1.getNombre());
+		assertEquals("01", puesto1.getNombre());
 		assertEquals(BigDecimal.valueOf(55.55), puesto1.getCoordenadaX());
 		assertEquals(BigDecimal.valueOf(43.22), puesto1.getCoordenadaY());
 		assertEquals(BigDecimal.valueOf(31.42), puesto1.getAncho());
@@ -237,7 +237,7 @@ public class BasePuestoServiceTest extends AbstractTest {
 
 		Puesto puesto2 = puestos.get(1);
 		assertEquals(2, puesto2.getId());
-		assertEquals("Puesto 2", puesto2.getNombre());
+		assertEquals("02", puesto2.getNombre());
 		assertEquals(BigDecimal.valueOf(32.12), puesto2.getCoordenadaX());
 		assertEquals(BigDecimal.valueOf(87.93), puesto2.getCoordenadaY());
 		assertEquals(BigDecimal.valueOf(42.53), puesto2.getAncho());
@@ -252,7 +252,7 @@ public class BasePuestoServiceTest extends AbstractTest {
 		Puesto puesto3 = puestos.get(2);
 		assertNotNull(puesto3);
 		assertEquals(3, puesto3.getId());
-		assertEquals("Puesto 3", puesto3.getNombre());
+		assertEquals("03", puesto3.getNombre());
 		assertEquals(BigDecimal.valueOf(78.98), puesto3.getCoordenadaX());
 		assertEquals(BigDecimal.valueOf(15.32), puesto3.getCoordenadaY());
 		assertEquals(BigDecimal.valueOf(53.64), puesto3.getAncho());
@@ -278,7 +278,7 @@ public class BasePuestoServiceTest extends AbstractTest {
 		Puesto puesto1 = puestos.getFirst();
 		assertNotNull(puesto1);
 		assertEquals(1, puesto1.getId());
-		assertEquals("Puesto 1", puesto1.getNombre());
+		assertEquals("01", puesto1.getNombre());
 		assertEquals(BigDecimal.valueOf(55.55), puesto1.getCoordenadaX());
 		assertEquals(BigDecimal.valueOf(43.22), puesto1.getCoordenadaY());
 		assertEquals(BigDecimal.valueOf(31.42), puesto1.getAncho());
@@ -292,7 +292,7 @@ public class BasePuestoServiceTest extends AbstractTest {
 
 		Puesto puesto2 = puestos.get(1);
 		assertEquals(2, puesto2.getId());
-		assertEquals("Puesto 2", puesto2.getNombre());
+		assertEquals("02", puesto2.getNombre());
 		assertEquals(BigDecimal.valueOf(32.12), puesto2.getCoordenadaX());
 		assertEquals(BigDecimal.valueOf(87.93), puesto2.getCoordenadaY());
 		assertEquals(BigDecimal.valueOf(42.53), puesto2.getAncho());
@@ -323,7 +323,7 @@ public class BasePuestoServiceTest extends AbstractTest {
 		Puesto puesto1 = puestos.getFirst();
 		assertNotNull(puesto1);
 		assertEquals(1, puesto1.getId());
-		assertEquals("Puesto 1", puesto1.getNombre());
+		assertEquals("01", puesto1.getNombre());
 		assertEquals(BigDecimal.valueOf(55.55), puesto1.getCoordenadaX());
 		assertEquals(BigDecimal.valueOf(43.22), puesto1.getCoordenadaY());
 		assertEquals(BigDecimal.valueOf(31.42), puesto1.getAncho());
@@ -337,7 +337,7 @@ public class BasePuestoServiceTest extends AbstractTest {
 
 		Puesto puesto2 = puestos.get(1);
 		assertEquals(2, puesto2.getId());
-		assertEquals("Puesto 2", puesto2.getNombre());
+		assertEquals("02", puesto2.getNombre());
 		assertEquals(BigDecimal.valueOf(32.12), puesto2.getCoordenadaX());
 		assertEquals(BigDecimal.valueOf(87.93), puesto2.getCoordenadaY());
 		assertEquals(BigDecimal.valueOf(42.53), puesto2.getAncho());
@@ -352,7 +352,7 @@ public class BasePuestoServiceTest extends AbstractTest {
 		Puesto puesto3 = puestos.get(2);
 		assertNotNull(puesto3);
 		assertEquals(3, puesto3.getId());
-		assertEquals("Puesto 3", puesto3.getNombre());
+		assertEquals("03", puesto3.getNombre());
 		assertEquals(BigDecimal.valueOf(78.98), puesto3.getCoordenadaX());
 		assertEquals(BigDecimal.valueOf(15.32), puesto3.getCoordenadaY());
 		assertEquals(BigDecimal.valueOf(53.64), puesto3.getAncho());
@@ -373,7 +373,7 @@ public class BasePuestoServiceTest extends AbstractTest {
 
 		Puesto puesto = puestos.getFirst();
 		assertEquals(2, puesto.getId());
-		assertEquals("Puesto 2", puesto.getNombre());
+		assertEquals("02", puesto.getNombre());
 		assertEquals(BigDecimal.valueOf(32.12), puesto.getCoordenadaX());
 		assertEquals(BigDecimal.valueOf(87.93), puesto.getCoordenadaY());
 		assertEquals(BigDecimal.valueOf(42.53), puesto.getAncho());

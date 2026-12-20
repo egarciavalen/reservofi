@@ -72,7 +72,7 @@ create sequence puesto_seq start with 1 increment by 1;
 create table puesto (
 	id bigint default nextval('puesto_seq'),
 	id_sala bigint not null,
-	nombre varchar(100) not null,
+	nombre varchar(2) not null,
 	coordenada_x numeric(8,2) not null,
 	coordenada_y numeric (8,2) not null,
 	ancho numeric(8,2) not null,

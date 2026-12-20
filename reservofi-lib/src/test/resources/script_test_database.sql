@@ -44,13 +44,13 @@ insert into SALA(nombre, ruta_imagen, nombre_imagen, creacion_usuario, creacion_
 
 -- PUESTO
 insert into PUESTO(nombre, coordenada_x, coordenada_y, ancho, alto, id_sala, creacion_usuario, creacion_fecha, actualizacion_usuario, actualizacion_fecha)
-values ('Puesto 1', 55.55, 43.22, 31.42, 11.64, 1, 'admin', timestamp '2026-10-05 00:00:00', 'admin', timestamp '2026-10-05 00:00:00');
+values ('01', 55.55, 43.22, 31.42, 11.64, 1, 'admin', timestamp '2026-10-05 00:00:00', 'admin', timestamp '2026-10-05 00:00:00');
 
 insert into PUESTO(nombre, coordenada_x, coordenada_y, ancho, alto, id_sala, creacion_usuario, creacion_fecha, actualizacion_usuario, actualizacion_fecha)
-values ('Puesto 2', 32.12, 87.93, 42.53, 22.75, 2, 'admin', timestamp '2026-10-05 00:00:00', 'admin_update', timestamp '2026-10-06 00:00:00');
+values ('02', 32.12, 87.93, 42.53, 22.75, 2, 'admin', timestamp '2026-10-05 00:00:00', 'admin_update', timestamp '2026-10-06 00:00:00');
 
 insert into PUESTO(nombre, coordenada_x, coordenada_y, ancho, alto, id_sala, creacion_usuario, creacion_fecha, actualizacion_usuario, actualizacion_fecha)
-values ('Puesto 3', 78.98, 15.32, 53.64, 33.86, 1, 'admin', timestamp '2026-10-05 00:00:00', 'admin', timestamp '2026-10-05 00:00:00');
+values ('03', 78.98, 15.32, 53.64, 33.86, 1, 'admin', timestamp '2026-10-05 00:00:00', 'admin', timestamp '2026-10-05 00:00:00');
 
 
 -- RESERVA

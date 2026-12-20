@@ -52,7 +52,7 @@ public class PuestoControllerTest {
 	void insertTest() throws Exception {
 		// DTO de entrada
 		RestPuestoGuardadoDTO restInsertDTO = new RestPuestoGuardadoDTO();
-		restInsertDTO.setNombre("Puesto prueba");
+		restInsertDTO.setNombre("01");
 		restInsertDTO.setCoordenadaX(BigDecimal.valueOf(11.14));
 		restInsertDTO.setCoordenadaY(BigDecimal.valueOf(22.25));
 		restInsertDTO.setAncho(BigDecimal.valueOf(33.36));
@@ -62,7 +62,7 @@ public class PuestoControllerTest {
 		// DTO que se espera obtener al final
 		RestPuestoConsultaDTO restReturnDTO = new RestPuestoConsultaDTO();
 		restReturnDTO.setId(1L);
-		restReturnDTO.setNombre("Puesto prueba");
+		restReturnDTO.setNombre("01");
 		restReturnDTO.setCoordenadaX(BigDecimal.valueOf(11.14));
 		restReturnDTO.setCoordenadaY(BigDecimal.valueOf(22.25));
 		restReturnDTO.setAncho(BigDecimal.valueOf(33.36));
@@ -74,7 +74,7 @@ public class PuestoControllerTest {
 
 		// DTO con el que se invoca al servicio de gestión
 		PuestoDTO insertDTO = new PuestoDTO();
-		insertDTO.setNombre("Puesto prueba");
+		insertDTO.setNombre("01");
 		insertDTO.setCoordenadaX(BigDecimal.valueOf(11.14));
 		insertDTO.setCoordenadaY(BigDecimal.valueOf(22.25));
 		insertDTO.setAncho(BigDecimal.valueOf(33.36));
@@ -84,7 +84,7 @@ public class PuestoControllerTest {
 		// DTO que devuelve el servicio de gestión
 		PuestoDTO mockReturnDTO = new PuestoDTO();
 		mockReturnDTO.setId(1L);
-		mockReturnDTO.setNombre("Puesto prueba");
+		mockReturnDTO.setNombre("01");
 		mockReturnDTO.setCoordenadaX(BigDecimal.valueOf(11.14));
 		mockReturnDTO.setCoordenadaY(BigDecimal.valueOf(22.25));
 		mockReturnDTO.setAncho(BigDecimal.valueOf(33.36));
@@ -125,7 +125,7 @@ public class PuestoControllerTest {
 
 		// DTO de entrada (es necesario indicar todos los campos)
 		RestPuestoGuardadoDTO restUpdateDTO = new RestPuestoGuardadoDTO();
-		restUpdateDTO.setNombre("Puesto prueba");
+		restUpdateDTO.setNombre("01");
 		restUpdateDTO.setCoordenadaX(BigDecimal.valueOf(11.14));
 		restUpdateDTO.setCoordenadaY(BigDecimal.valueOf(22.25));
 		restUpdateDTO.setAncho(BigDecimal.valueOf(33.36));
@@ -135,7 +135,7 @@ public class PuestoControllerTest {
 		// DTO que se espera obtener al final
 		RestPuestoConsultaDTO restReturnDTO = new RestPuestoConsultaDTO();
 		restReturnDTO.setId(1L);
-		restReturnDTO.setNombre("Puesto prueba");
+		restReturnDTO.setNombre("01");
 		restReturnDTO.setCoordenadaX(BigDecimal.valueOf(11.14));
 		restReturnDTO.setCoordenadaY(BigDecimal.valueOf(22.25));
 		restReturnDTO.setAncho(BigDecimal.valueOf(33.36));
@@ -147,7 +147,7 @@ public class PuestoControllerTest {
 
 		// DTO con el que se invoca al servicio de gestión
 		PuestoDTO updateDTO = new PuestoDTO();
-		updateDTO.setNombre("Puesto prueba");
+		updateDTO.setNombre("01");
 		updateDTO.setId(idPuesto);
 		updateDTO.setCoordenadaX(BigDecimal.valueOf(11.14));
 		updateDTO.setCoordenadaY(BigDecimal.valueOf(22.25));
@@ -158,7 +158,7 @@ public class PuestoControllerTest {
 		// DTO que devuelve el servicio de gestión
 		PuestoDTO mockReturnDTO = new PuestoDTO();
 		mockReturnDTO.setId(idPuesto);
-		mockReturnDTO.setNombre("Puesto prueba");
+		mockReturnDTO.setNombre("01");
 		mockReturnDTO.setCoordenadaX(BigDecimal.valueOf(11.14));
 		mockReturnDTO.setCoordenadaY(BigDecimal.valueOf(22.25));
 		mockReturnDTO.setAncho(BigDecimal.valueOf(33.36));
@@ -214,7 +214,7 @@ public class PuestoControllerTest {
 		// DTO que devuelve el servicio de gestión
 		PuestoDTO mockReturnDTO = new PuestoDTO();
 		mockReturnDTO.setId(1L);
-		mockReturnDTO.setNombre("Puesto prueba");
+		mockReturnDTO.setNombre("01");
 		mockReturnDTO.setCoordenadaX(BigDecimal.valueOf(11.14));
 		mockReturnDTO.setCoordenadaY(BigDecimal.valueOf(22.25));
 		mockReturnDTO.setAncho(BigDecimal.valueOf(33.36));
@@ -233,7 +233,7 @@ public class PuestoControllerTest {
 		// DTO que se espera obtener al final
 		RestPuestoConsultaDTO restReturnDTO = new RestPuestoConsultaDTO();
 		restReturnDTO.setId(1L);
-		restReturnDTO.setNombre("Puesto prueba");
+		restReturnDTO.setNombre("01");
 		restReturnDTO.setCoordenadaX(BigDecimal.valueOf(11.14));
 		restReturnDTO.setCoordenadaY(BigDecimal.valueOf(22.25));
 		restReturnDTO.setAncho(BigDecimal.valueOf(33.36));
@@ -277,7 +277,7 @@ public class PuestoControllerTest {
 		// Lista de DTOs que devuelve el servicio de gestión
 		PuestoDTO mockReturnDTO1 = new PuestoDTO();
 		mockReturnDTO1.setId(1L);
-		mockReturnDTO1.setNombre("Puesto prueba");
+		mockReturnDTO1.setNombre("01");
 		mockReturnDTO1.setCoordenadaX(BigDecimal.valueOf(11.14));
 		mockReturnDTO1.setCoordenadaY(BigDecimal.valueOf(22.25));
 		mockReturnDTO1.setAncho(BigDecimal.valueOf(33.36));
@@ -289,7 +289,7 @@ public class PuestoControllerTest {
 
 		PuestoDTO mockReturnDTO2 = new PuestoDTO();
 		mockReturnDTO2.setId(2L);
-		mockReturnDTO2.setNombre("Puesto prueba 2");
+		mockReturnDTO2.setNombre("02");
 		mockReturnDTO2.setCoordenadaX(BigDecimal.valueOf(22.35));
 		mockReturnDTO2.setCoordenadaY(BigDecimal.valueOf(33.36));
 		mockReturnDTO2.setAncho(BigDecimal.valueOf(55.58));
@@ -317,7 +317,7 @@ public class PuestoControllerTest {
 		// Lista de DTOs que se espera obtener al final
 		RestPuestoConsultaDTO restReturnDTO1 = new RestPuestoConsultaDTO();
 		restReturnDTO1.setId(1L);
-		restReturnDTO1.setNombre("Puesto prueba");
+		restReturnDTO1.setNombre("01");
 		restReturnDTO1.setCoordenadaX(BigDecimal.valueOf(11.14));
 		restReturnDTO1.setCoordenadaY(BigDecimal.valueOf(22.25));
 		restReturnDTO1.setAncho(BigDecimal.valueOf(33.36));
@@ -329,7 +329,7 @@ public class PuestoControllerTest {
 
 		RestPuestoConsultaDTO restReturnDTO2 = new RestPuestoConsultaDTO();
 		restReturnDTO2.setId(2L);
-		restReturnDTO2.setNombre("Puesto prueba 2");
+		restReturnDTO2.setNombre("02");
 		restReturnDTO2.setCoordenadaX(BigDecimal.valueOf(22.35));
 		restReturnDTO2.setCoordenadaY(BigDecimal.valueOf(33.36));
 		restReturnDTO2.setAncho(BigDecimal.valueOf(55.58));
